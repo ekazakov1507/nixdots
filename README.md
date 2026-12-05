@@ -87,6 +87,7 @@ For Nix development, the LazyVim config also enables the official Nix extra and 
 3. Push the repo to GitHub.
 
 Full install documentation is in `docs/T480_INSTALL.md`.
+For future changes, see the [flake maintenance guide](docs/FLAKE_MAINTENANCE.md).
 
 The `main` branch is for an unencrypted installation. Do not rebuild an
 existing encrypted installation with this branch: changing configuration does

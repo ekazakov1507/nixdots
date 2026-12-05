@@ -1,0 +1,167 @@
+# Maintaining the T480 flake
+
+This guide explains where to make changes and how to apply them after installing
+the **unencrypted `main` configuration**. For a fresh install, use
+[T480_INSTALL.md](T480_INSTALL.md). The earlier encrypted installation uses a
+different disk layout: do not switch it to `main` with `nixos-rebuild`.
+
+## How the configuration fits together
+
+`flake.nix` declares the inputs. `flake.lock` pins their exact versions, so a
+normal rebuild does not automatically upgrade them. Flake-parts loads `modules/`
+using import-tree. `modules/hosts/t480/default.nix` exposes the `t480` system;
+`modules/hosts/t480/configuration.nix` selects its hardware and feature modules.
+The host can override options defined by the selected modules.
+
+Files beginning with `_` are ignored by import-tree, but are explicitly imported
+by other modules. The installer generates `_disk-device.nix` and
+`_hardware-configuration.nix` for the actual laptop. Keep these files when
+pulling changes; review and commit them after installation. Do not copy the
+repository's placeholder values over the installed machine's generated values.
+
+## Where to make changes
+
+| Change | File or location |
+| --- | --- |
+| Input versions and cache | `flake.nix` and `flake.lock` |
+| Hostname and selected features | `modules/hosts/t480/configuration.nix` |
+| Disk layout and subvolumes | `modules/hosts/t480/disko.nix` |
+| Time zone, locale, system packages, keyboard, networking, audio | `modules/features/base.nix` |
+| TLP, Bluetooth, firmware, zram | `modules/features/laptop.nix` |
+| Niri keyboard shortcuts, layout and terminal settings | `modules/features/user.nix` |
+| Niri system integration and desktop packages | `modules/features/desktop/niri.nix` |
+| Noctalia settings and battery widgets | `modules/features/shell/noctalia.nix` |
+| SDDM settings and theme | `modules/features/display/sddm.nix` and `modules/features/display/sddm-theme/` |
+| Shared display, text, cursor and login scaling | `modules/features/accessibility.nix` |
+| LazyVim configuration | `modules/features/editors/lazyvim.nix` |
+| Libreboot GRUB configuration | `modules/features/boot/libreboot.nix` |
+| Installer and its tests | `scripts/live-install-t480.sh` and `tests/installer.sh` |
+
+Home Manager settings in the feature modules manage user files. Editing a
+generated file under `~/.config` directly may be overwritten by a rebuild;
+change its Nix source instead. Noctalia's GUI can also be used for settings
+that are not enforced by this configuration.
+
+## Common changes
+
+### Add a package
+
+In `modules/features/base.nix`, add a package name to the existing
+`environment.systemPackages = with pkgs; [ ... ];` list, for example:
+
+```nix
+environment.systemPackages = with pkgs; [
+  curl
+  git
+  tree
+];
+```
+
+Keep the other existing entries: this is an excerpt, not a replacement list.
+Desktop-specific packages can instead go in the list in `desktop/niri.nix`.
+
+### Change sizes
+
+Override shared options inside `flake.nixosModules.t480Configuration` in
+`modules/hosts/t480/configuration.nix`, alongside `networking.hostName`:
+
+```nix
+t480.visualAccessibility = {
+  outputScale = 1.5;
+  cursorSize = 72;
+  loginScale = 1.5;
+};
+```
+
+The available options and defaults are in `accessibility.nix`. Niri terminal
+font settings are separate and live in `user.nix`.
+
+### Change wallpapers
+
+Choose the desktop wallpaper through Noctalia. For a separate SDDM wallpaper,
+place an image in the repository and add this host option, adjusting the path
+relative to `modules/hosts/t480/configuration.nix`:
+
+```nix
+t480.sddmWallpaper = ./login-wallpaper.png;
+```
+
+Stage the image with Git before building. The image is copied to the Nix store,
+which is readable by local users, so do not use a private image.
+
+### Change shortcuts and keyboard layouts
+
+Edit Niri's generated KDL configuration in `modules/features/user.nix`. System
+keyboard layouts for SDDM and the console are separately configured in
+`modules/features/base.nix`; update both locations if a layout change should
+apply everywhere. Use `wev` in Niri to inspect keys. Fn behavior depends on
+firmware and may not produce an ordinary key event.
+
+### Change storage or boot
+
+Treat `disko.nix`, `_disk-device.nix`, and the Libreboot module as boot-critical.
+**Changing Disko configuration does not migrate or reformat existing disks on a
+normal rebuild.** Do not run the live installer to apply updates: it erases the
+selected disk. Plan and back up any disk migration separately, and test boot
+changes with recovery media available. The current `/boot` is a separate ext4
+filesystem read by Libreboot's GRUB payload; this is not an EFI setup.
+
+## Apply a change on the installed laptop
+
+Work in the installed repository, preserving its generated machine-specific
+files. Inspect changes before rebuilding:
+
+```bash
+cd ~/nixdots
+git status --short
+git diff
+```
+
+If you created a new file used by the flake, stage it with `git add <file>`;
+Git-based flakes do not include untracked files. On Windows, commit and push
+your reviewed changes first. On the laptop, make sure local generated files are
+committed or otherwise safely preserved before pulling:
+
+```bash
+git pull --ff-only origin main
+nix flake check --no-build
+sudo nixos-rebuild build --flake .#t480
+sudo nixos-rebuild switch --flake .#t480
+```
+
+`build` checks the system build without activating it. `switch` activates the
+new generation; some desktop changes need a logout or reboot. If a command
+fails, stop and inspect the error instead of continuing. First confirm that the
+installed machine really uses this unencrypted layout. Do not use this sequence
+to convert the old encrypted installation.
+
+## Update dependencies deliberately
+
+Updating `flake.lock` is separate from changing configuration. On a Linux Nix
+machine, after reviewing the working tree:
+
+```bash
+nix flake update
+git diff -- flake.lock
+nix flake check
+nix build .#nixosConfigurations.t480.config.system.build.toplevel --no-link
+```
+
+Review, commit, and push the lock-file changes before pulling and rebuilding
+on the laptop. Updates may require configuration adjustments or downloads; a
+successful build does not prove that the physical laptop or Libreboot will boot.
+Keep `system.stateVersion` and `home.stateVersion` unchanged unless you have
+read the relevant migration instructions; they are not package versions.
+
+## Recovery and verification
+
+NixOS retains previous system generations, subject to garbage collection. If a
+new generation fails to boot, select an older one in the NixOS GRUB menu if it
+is available. From a working system, `sudo nixos-rebuild switch --rollback`
+can activate the previous generation. Rollback does not restore deleted files,
+undo disk formatting, or necessarily undo application data migrations.
+
+After substantial changes, check login, Wi-Fi, sound, brightness, suspend and
+battery reporting on the actual laptop. For the two batteries, compare Noctalia
+with `ls /sys/class/power_supply` and `sudo tlp-stat -b`. Keep a tested live USB
+and backups available, especially before changing boot or storage settings.
