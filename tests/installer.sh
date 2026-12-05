@@ -35,6 +35,10 @@ expect_failure() {
 
 # All device inspection below is mocked. No test formats or mounts a device.
 lsblk() {
+  if [[ " $* " == *" --list "* && " $* " == *" --raw "* ]]; then
+    echo "lsblk: options --list and --raw cannot be combined" >&2
+    return 1
+  fi
   if [[ "${disk_inspection_fails:-false}" == true ]]; then
     return 1
   fi

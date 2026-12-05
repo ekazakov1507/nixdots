@@ -121,7 +121,7 @@ clear_old_signatures() {
   local devices path type disk_seen=0
   local -a partitions=()
 
-  if ! devices=$(lsblk --list --paths --noheadings --raw --output PATH,TYPE "$disk"); then
+  if ! devices=$(lsblk --paths --noheadings --raw --output PATH,TYPE "$disk"); then
     echo "Could not inspect disk partitions; refusing to erase signatures." >&2
     exit 1
   fi
