@@ -1,9 +1,23 @@
 { ... }:
 {
-  flake.nixosModules.niriDesktop = { pkgs, ... }: {
+  flake.nixosModules.niriDesktop = { lib, pkgs, ... }: {
     programs.niri = {
       enable = true;
-      useNautilus = true;
+      useNautilus = false;
+    };
+
+    programs.thunar.enable = true;
+
+    # Obsidian is proprietary; allow just this requested unfree application.
+    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "obsidian";
+
+    xdg.mime.defaultApplications = {
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "inode/directory" = "thunar.desktop";
+      "application/x-bittorrent" = "transmission-gtk.desktop";
+      "x-scheme-handler/magnet" = "transmission-gtk.desktop";
     };
 
     programs.uwsm = {
@@ -25,6 +39,8 @@
     services = {
       blueman.enable = true;
       gvfs.enable = true;
+      tumbler.enable = true;
+      udisks2.enable = true;
     };
 
     environment.sessionVariables = {
@@ -34,12 +50,17 @@
     environment.systemPackages = with pkgs; [
       alacritty
       brightnessctl
+      chromium
+      firefox
       fuzzel
       libnotify
+      obsidian
       playerctl
       pavucontrol
+      ranger
       swaybg
       swaylock
+      transmission_4-gtk
       waybar
       wev
       wl-clipboard

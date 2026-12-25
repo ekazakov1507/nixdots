@@ -38,6 +38,11 @@ If you change the username, update `modules/features/user.nix`, `modules/feature
 
 The desktop module enables `programs.niri` with UWSM. It keeps a small Niri-oriented package set around the shell, including `alacritty`, `fuzzel`, `brightnessctl`, `playerctl`, `pavucontrol`, and `xwayland-satellite`.
 
+The everyday application set includes Firefox (default browser), Chromium,
+Obsidian, Transmission (GTK), Ranger, and Thunar (default graphical file manager).
+The GTK file chooser remains available with Thunar. Obsidian is the only
+explicitly permitted unfree package in the desktop module.
+
 The display module enables SDDM on Wayland, uses the UWSM-managed `niri-uwsm` session by default, and packages the local `t480-noctalia` Qt6 theme into the system profile. Niri runs with `--session` so its display and IPC environment is imported before graphical services start.
 
 The boot module disables systemd-boot and EFI variable writes. It enables GRUB with `device = "nodev"` so NixOS generates `/boot/grub/grub.cfg` and copied kernels for Libreboot's GRUB payload to load.

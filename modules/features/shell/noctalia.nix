@@ -12,7 +12,6 @@
         enable = true;
         xdgOpenUsePortal = true;
         extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-        config.niri."org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       };
 
       home-manager.users.${username} = {
