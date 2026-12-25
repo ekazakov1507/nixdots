@@ -29,6 +29,7 @@ repository's placeholder values over the installed machine's generated values.
 | Time zone, locale, system packages, keyboard, networking, audio | `modules/features/base.nix` |
 | TLP, Bluetooth, firmware, zram | `modules/features/laptop.nix` |
 | Niri keyboard shortcuts, layout and terminal settings | `modules/features/user.nix` |
+| GTK and Qt application themes | `modules/features/user.nix` |
 | Niri system integration and desktop packages | `modules/features/desktop/niri.nix` |
 | Noctalia settings and battery widgets | `modules/features/shell/noctalia.nix` |
 | SDDM settings and theme | `modules/features/display/sddm.nix` and `modules/features/display/sddm-theme/` |
@@ -75,6 +76,14 @@ t480.visualAccessibility = {
 
 The available options and defaults are in `accessibility.nix`. Niri terminal
 font settings are separate and live in `user.nix`.
+
+### Application appearance
+
+GTK applications (including Blueman) use Adwaita Dark. GTK4 and libadwaita
+applications follow the desktop dark-mode preference. Qt5 and Qt6 applications
+use the Adwaita Dark widget style and GTK3 platform integration. Home Manager
+manages these defaults in `user.nix`. Log out and back in after rebuilding
+to pick up the Qt session settings.
 
 ### Change wallpapers
 

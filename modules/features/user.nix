@@ -32,6 +32,23 @@
 
         xdg.enable = true;
 
+        gtk = {
+          enable = true;
+          colorScheme = "dark";
+          theme = {
+            name = "Adwaita-dark";
+            package = pkgs.gnome-themes-extra;
+          };
+          # GTK4 and libadwaita use their native dark appearance.
+          gtk4.theme = null;
+        };
+
+        qt = {
+          enable = true;
+          platformTheme.name = "gtk3";
+          style.name = "adwaita-dark";
+        };
+
         dconf.settings."org/gnome/desktop/interface" = {
           text-scaling-factor = visual.gtkTextScale;
           cursor-size = visual.cursorSize;

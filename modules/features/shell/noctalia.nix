@@ -43,6 +43,12 @@
               high_contrast = visual.highContrast;
             };
 
+            theme = {
+              mode = "dark";
+              # Home Manager owns the desktop-wide dark preference.
+              sync_color_scheme = false;
+            };
+
             bar = {
               order = [ "default" ];
 
