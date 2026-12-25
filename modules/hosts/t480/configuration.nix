@@ -18,6 +18,7 @@
       self.nixosModules.security
       self.nixosModules.homeSnapshots
       self.nixosModules.user
+      self.nixosModules.vpn
       self.nixosModules.t480Disko
       self.nixosModules.t480Hardware
     ];

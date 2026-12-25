@@ -29,6 +29,7 @@ repository's placeholder values over the installed machine's generated values.
 | Home directory snapshots and retention | `modules/features/snapper.nix` |
 | Time zone, locale, system packages, keyboard, networking, audio | `modules/features/base.nix` |
 | Firewall and system security | `modules/features/security.nix` |
+| VPN and proxy client | `modules/features/vpn.nix` |
 | Music library, MPD, MPC and RMPC | `modules/features/music.nix` |
 | TLP, Bluetooth, firmware, zram | `modules/features/laptop.nix` |
 | Niri keyboard shortcuts, layout and terminal settings | `modules/features/user.nix` |
@@ -79,6 +80,20 @@ After rebuilding, inspect the active rules and listening sockets:
 sudo nft list ruleset
 sudo ss -lntup
 ```
+
+### VPN and proxy client
+
+Throne is installed through the NixOS `programs.throne` module with TUN
+support. Launch Throne from the application menu or run `Throne` in Kitty.
+Import your provider's standard subscription or individual proxy profile
+in the application, select a server, and enable TUN mode for system-wide
+routing under Niri. The NixOS module grants the core the capabilities
+needed for TUN mode. Keep subscription URLs and credentials in the
+application's local configuration.
+
+Check connectivity and DNS routing with the chosen profile on the T480.
+Happ-specific encrypted subscriptions may require a compatible link from
+your provider. See the [Throne documentation](https://throneproj.github.io/).
 
 ### Change sizes
 
