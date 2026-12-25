@@ -100,11 +100,21 @@ which is readable by local users, so do not use a private image.
 
 ### Change shortcuts and keyboard layouts
 
-Edit Niri's generated KDL configuration in `modules/features/user.nix`. System
-keyboard layouts for SDDM and the console are separately configured in
-`modules/features/base.nix`; update both locations if a layout change should
-apply everywhere. Use `wev` in Niri to inspect keys. Fn behavior depends on
-firmware and may not produce an ordinary key event.
+Edit Niri's shortcuts in `modules/features/user.nix`. Keyboard layouts and
+XKB options are shared by Niri, SDDM and the console through
+`services.xserver.xkb` in `modules/features/base.nix`. The `ctrl:swapcaps`
+option swaps left Ctrl and Caps Lock. Use `wev` in Niri to inspect keys.
+
+For Fn and left Ctrl, the ThinkPad embedded controller handles the swap.
+Coreboot supports the build-time option `CONFIG_H8_FN_CTRL_SWAP=y` when no
+runtime setting is available. The exact method depends on the installed
+Libreboot version and payload. Check `cat /sys/class/dmi/id/bios_version`
+and the firmware setup before considering a custom firmware build. See
+[coreboot's option](https://github.com/coreboot/coreboot/blob/main/src/ec/lenovo/h8/Kconfig)
+and the [Libreboot T480 guide](https://libreboot.org/docs/install/t480.html).
+If the firmware swap is enabled as well, the physical Caps Lock key sends
+Ctrl in Linux, the physical Fn key acts as Caps Lock, and the original
+left Ctrl key performs the Fn function.
 
 ### Change storage or boot
 

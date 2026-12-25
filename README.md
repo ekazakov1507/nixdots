@@ -135,8 +135,10 @@ available with `Super+Shift+/`.
 English and Russian layouts use `Alt+Shift` to switch, and left Ctrl and
 Caps Lock are swapped in Niri, SDDM's Weston session, and virtual consoles.
 Test the console mapping on the laptop before relying on it for recovery.
-On the Libreboot T480, Fn is handled by firmware; the requested Fn/right Ctrl
-swap has not been verified and is not configured.
+On the Libreboot T480, Fn is handled by the keyboard's embedded controller.
+A firmware-level Fn/left Ctrl swap is possible with coreboot's
+`CONFIG_H8_FN_CTRL_SWAP=y`, subject to the installed Libreboot build and its
+available firmware settings. See the [keyboard section of the maintenance guide](docs/FLAKE_MAINTENANCE.md).
 
 On first `nvim` launch, LazyVim will clone `lazy.nvim` and then install plugins into the user's home directory, so that first startup needs network access.
 

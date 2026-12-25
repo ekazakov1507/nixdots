@@ -4,6 +4,7 @@
     let
       username = "user";
       visual = config.t480.visualAccessibility;
+      keyboard = config.services.xserver.xkb;
     in
     {
       users.mutableUsers = true;
@@ -64,8 +65,8 @@
               keyboard {
                   numlock
                   xkb {
-                      layout "us,ru"
-                      options "grp:alt_shift_toggle,ctrl:swap_lctl_lcap"
+                      layout "${keyboard.layout}"
+                      options "${keyboard.options}"
                   }
               }
 
