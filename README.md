@@ -163,12 +163,14 @@ shortcuts in Which-key. Run `:checkhealth` to inspect the editor setup.
 - [ ] Check the latest configuration, shortcuts and scaling on the T480.
 - [ ] Verify Neovim startup, shortcuts, LSP and formatting on the laptop.
 - [ ] Test Snapper recovery, USB DAC playback and VPN connectivity on the laptop.
-- [ ] Review the Libreboot version for Fn/left Ctrl swap support.
 - [ ] Continue security hardening (listening services, AppArmor and automatic screen lock).
 - [ ] Establish a regular, reviewed flake input update routine.
 
 ### Later
 
+- [ ] Rebuild and flash Libreboot (`26.01rev1` currently installed), with a backup of the existing ROM first.
+  - Swap Fn and left Ctrl (`CONFIG_H8_FN_CTRL_SWAP=y`).
+  - Lower the boot framebuffer resolution for readability (try 800×600 or 1024×576).
 - [ ] Revisit disk encryption and plan the migration.
 - [ ] Add independent backups when separate storage is available.
 
