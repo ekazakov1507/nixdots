@@ -170,6 +170,7 @@ shortcuts in Which-key. Run `:checkhealth` to inspect the editor setup.
 
 - [ ] Rebuild and flash Libreboot (`26.01rev1` currently installed), with a backup of the existing ROM first.
   - Swap Fn and left Ctrl (`CONFIG_H8_FN_CTRL_SWAP=y`).
+  - Check key events first: physical Fn and left Ctrl currently appear to act as duplicate keys on the T480.
   - Lower the boot framebuffer resolution for readability (try 800×600 or 1024×576).
 - [ ] Revisit disk encryption and plan the migration.
 - [ ] Add independent backups when separate storage is available.
