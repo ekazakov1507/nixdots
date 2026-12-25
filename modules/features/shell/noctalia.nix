@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.nixosModules.noctaliaShell = { config, pkgs, ... }:
+  flake.nixosModules.noctaliaShell = { config, lib, pkgs, ... }:
     let
       # Keep this in sync with modules/features/user.nix until user settings are centralized.
       username = "user";
@@ -9,98 +9,108 @@
       visual = config.t480.visualAccessibility;
     in
     {
-      xdg.portal = {
-        enable = true;
-        xdgOpenUsePortal = true;
-        extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      options.t480.desktopWallpaper = lib.mkOption {
+        type = lib.types.path;
+        default = "${noctaliaPackage}/share/noctalia/assets/noctalia-wallpaper.png";
+        description = "Default wallpaper shared by Noctalia and SDDM.";
       };
 
-      home-manager.users.${username} = {
-        imports = [ inputs.noctalia.homeModules.default ];
-
-        home.packages = with pkgs; [
-          cliphist
-          imagemagick
-          python3
-          wlsunset
-        ];
-
-        programs.noctalia = {
+      config = {
+        xdg.portal = {
           enable = true;
-          package = noctaliaPackage;
-          systemd.enable = false;
-          checkConfig = true;
+          xdgOpenUsePortal = true;
+          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+        };
 
-          settings = {
-            shell = {
-              font_family = "sans-serif";
-              settings_show_advanced = true;
-              polkit_agent = true;
-            };
+        home-manager.users.${username} = {
+          imports = [ inputs.noctalia.homeModules.default ];
 
-            accessibility = {
-              ui_scale = visual.shellUiScale;
-              high_contrast = visual.highContrast;
-            };
+          home.packages = with pkgs; [
+            cliphist
+            imagemagick
+            python3
+            wlsunset
+          ];
 
-            theme = {
-              mode = "dark";
-              # Home Manager owns the desktop-wide dark preference.
-              sync_color_scheme = false;
-            };
+          programs.noctalia = {
+            enable = true;
+            package = noctaliaPackage;
+            systemd.enable = false;
+            checkConfig = true;
 
-            bar = {
-              order = [ "default" ];
-
-              default = {
-                position = "top";
-                capsule = false;
-                scale = visual.barScale;
-                font_scale = visual.barFontScale;
-                start = [ "launcher" "active-window" ];
-                center = [ "workspaces" ];
-                end = [
-                  "tray"
-                  "notifications"
-                  "battery_label_internal"
-                  "battery_internal"
-                  "battery_label_external"
-                  "battery_external"
-                  "power_profile"
-                  "volume"
-                  "brightness"
-                  "control-center"
-                  "clock"
-                ];
+            settings = {
+              shell = {
+                font_family = "sans-serif";
+                settings_show_advanced = true;
+                polkit_agent = true;
               };
-            };
 
-            widget = {
-              battery_label_internal = {
-                type = "text";
-                text = "BAT0";
+              accessibility = {
+                ui_scale = visual.shellUiScale;
+                high_contrast = visual.highContrast;
               };
-              battery_internal = {
-                type = "battery";
-                device = "BAT0";
-                display_mode = "glyph";
-                show_label = true;
-                label_content = "percent";
-                hide_when_plugged = false;
-                hide_when_full = false;
+
+              theme = {
+                mode = "dark";
+                # Home Manager owns the desktop-wide dark preference.
+                sync_color_scheme = false;
               };
-              battery_label_external = {
-                type = "text";
-                text = "BAT1";
+
+              wallpaper.default.path = "${config.t480.desktopWallpaper}";
+
+              bar = {
+                order = [ "default" ];
+
+                default = {
+                  position = "top";
+                  capsule = false;
+                  scale = visual.barScale;
+                  font_scale = visual.barFontScale;
+                  start = [ "launcher" "active-window" ];
+                  center = [ "workspaces" ];
+                  end = [
+                    "tray"
+                    "notifications"
+                    "battery_label_internal"
+                    "battery_internal"
+                    "battery_label_external"
+                    "battery_external"
+                    "power_profile"
+                    "volume"
+                    "brightness"
+                    "control-center"
+                    "clock"
+                  ];
+                };
               };
-              battery_external = {
-                type = "battery";
-                device = "BAT1";
-                display_mode = "glyph";
-                show_label = true;
-                label_content = "percent";
-                hide_when_plugged = false;
-                hide_when_full = false;
+
+              widget = {
+                battery_label_internal = {
+                  type = "text";
+                  text = "BAT0";
+                };
+                battery_internal = {
+                  type = "battery";
+                  device = "BAT0";
+                  display_mode = "glyph";
+                  show_label = true;
+                  label_content = "percent";
+                  hide_when_plugged = false;
+                  hide_when_full = false;
+                };
+                battery_label_external = {
+                  type = "text";
+                  text = "BAT1";
+                };
+                battery_external = {
+                  type = "battery";
+                  device = "BAT1";
+                  display_mode = "glyph";
+                  show_label = true;
+                  label_content = "percent";
+                  hide_when_plugged = false;
+                  hide_when_full = false;
+                };
               };
             };
           };

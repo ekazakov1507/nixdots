@@ -14,7 +14,6 @@ Rectangle {
     property color textColor: config.TextColor || "#edf4ef"
     property color mutedTextColor: config.MutedTextColor || "#8d9b9b"
     property color accentColor: config.AccentColor || "#76d6b8"
-    property color warmAccentColor: config.WarmAccentColor || "#f2c66d"
     property color dangerColor: config.DangerColor || "#ff6f61"
     property string errorText: ""
     property real uiScale: Number(config.LoginScale || 1.25)
@@ -28,113 +27,28 @@ Rectangle {
         sddm.login(userName.text, password.text, sessionBox.currentIndex)
     }
 
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#080d10" }
-            GradientStop { position: 0.55; color: "#101820" }
-            GradientStop { position: 1.0; color: "#15120d" }
-        }
-    }
-
     Image {
         anchors.fill: parent
         source: config.BackgroundImage ? "file://" + config.BackgroundImage : ""
         fillMode: Image.PreserveAspectCrop
-        visible: source.toString() !== ""
+        visible: status === Image.Ready && syncedWallpaper.status !== Image.Ready
     }
 
-    Rectangle {
-        width: parent.width * 0.42
-        height: parent.height * 1.3
-        x: parent.width * -0.08
-        y: parent.height * -0.15
-        rotation: -10
-        opacity: 0.72
-        color: "#13261f"
-        border.color: "#27453b"
-        border.width: 1
-    }
-
-    Rectangle {
-        width: parent.width * 0.32
-        height: parent.height * 1.4
-        x: parent.width * 0.78
-        y: parent.height * -0.2
-        rotation: 13
-        opacity: 0.6
-        color: "#2a2415"
-        border.color: "#4d4124"
-        border.width: 1
-    }
-
-    Repeater {
-        model: 16
-        Rectangle {
-            x: root.width * 0.06 + index * root.width * 0.07
-            y: root.height * 0.08
-            width: 1
-            height: root.height * 0.84
-            color: index % 3 === 0 ? root.accentColor : "#23303a"
-            opacity: index % 3 === 0 ? 0.12 : 0.08
-        }
+    Image {
+        id: syncedWallpaper
+        anchors.fill: parent
+        source: config.SyncedBackgroundImage ? "file://" + config.SyncedBackgroundImage : ""
+        fillMode: Image.PreserveAspectCrop
+        visible: status === Image.Ready
     }
 
     RowLayout {
-        anchors.fill: parent
-        anchors.margins: Math.max(root.scaled(28), Math.min(root.width, root.height) * 0.06)
-        spacing: Math.max(root.scaled(28), root.width * 0.06)
-
-        Item {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.minimumWidth: root.scaled(320)
-
-            Column {
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: root.scaled(22)
-                width: Math.min(parent.width, root.scaled(560))
-
-                Text {
-                    text: config.HostLabel || "ThinkPad T480"
-                    color: root.textColor
-                    font.pixelSize: Math.max(root.scaled(46), Math.min(root.scaled(82), root.width * 0.055 * root.uiScale))
-                    font.weight: Font.DemiBold
-                    lineHeight: 0.92
-                }
-
-                Rectangle {
-                    width: Math.min(parent.width, root.scaled(420))
-                    height: root.scaled(2)
-                    color: root.accentColor
-                    opacity: 0.9
-                }
-
-                Text {
-                    width: parent.width
-                    text: config.SessionLabel || "Niri + Noctalia"
-                    color: root.warmAccentColor
-                    font.pixelSize: root.scaled(22)
-                    font.weight: Font.Medium
-                }
-
-                Text {
-                    width: parent.width
-                    text: Qt.formatDateTime(new Date(), "dddd, d MMMM  yyyy")
-                    color: root.mutedTextColor
-                    font.pixelSize: root.scaled(18)
-                }
-            }
-        }
+        anchors.centerIn: parent
 
         Rectangle {
-            Layout.preferredWidth: Math.min(root.scaled(430), Math.max(root.scaled(350), root.width * 0.28))
-            Layout.maximumWidth: root.scaled(460)
-            Layout.minimumWidth: root.scaled(330)
-            Layout.alignment: Qt.AlignVCenter
+            Layout.preferredWidth: Math.min(root.scaled(420), root.width - root.scaled(48))
             radius: root.scaled(18)
-            color: Qt.rgba(0.07, 0.1, 0.12, 0.92)
+            color: root.panelColor
             border.color: "#2f3d44"
             border.width: root.scaled(1)
             implicitHeight: loginColumn.implicitHeight + root.scaled(56)
@@ -286,7 +200,7 @@ Rectangle {
 
                     Layout.fillWidth: true
                     Layout.preferredHeight: root.scaled(48)
-                    text: "Unlock"
+                    text: "Sign in"
                     font.pixelSize: root.scaled(16)
                     font.weight: Font.DemiBold
                     onClicked: root.attemptLogin()
@@ -392,17 +306,6 @@ Rectangle {
                 }
             }
         }
-    }
-
-    Text {
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: root.scaled(28)
-        text: Qt.formatDateTime(new Date(), "HH:mm")
-        color: root.textColor
-        opacity: 0.88
-        font.pixelSize: root.scaled(42)
-        font.weight: Font.Light
     }
 
     Connections {

@@ -21,7 +21,7 @@ It uses SDDM for login and Home Manager for user settings.
 | Change scaling, cursor or focus ring | [`accessibility.nix`](modules/features/accessibility.nix) | `t480.visualAccessibility` defaults |
 | Customize the bar, widgets or shell | [`shell/noctalia.nix`](modules/features/shell/noctalia.nix) | Noctalia settings |
 | Customize the login screen | [`display/sddm.nix`](modules/features/display/sddm.nix), [`sddm-theme/`](modules/features/display/sddm-theme/) | SDDM and local theme |
-| Change the wallpaper | [Wallpaper settings](docs/FLAKE_MAINTENANCE.md#change-wallpapers) | Noctalia GUI, `t480.sddmWallpaper` |
+| Change the wallpaper | [Wallpaper settings](docs/FLAKE_MAINTENANCE.md#change-wallpapers) | Noctalia GUI, `t480.desktopWallpaper`, `t480.sddmWallpaper` |
 | Configure sound or a USB DAC | [`base.nix`](modules/features/base.nix) | `services.pipewire` |
 | Configure MPD, MPC or RMPC | [`music.nix`](modules/features/music.nix) | `services.mpd`, `programs.rmpc` |
 | Configure networking, timezone or locale | [`base.nix`](modules/features/base.nix) | `networking`, `time`, `i18n` |

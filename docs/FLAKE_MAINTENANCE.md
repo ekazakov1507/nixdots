@@ -122,16 +122,23 @@ to pick up the Qt session settings.
 
 ### Change wallpapers
 
-Choose the desktop wallpaper through Noctalia. For a separate SDDM wallpaper,
-place an image in the repository and add this host option, adjusting the path
-relative to `modules/hosts/t480/configuration.nix`:
+Choose the desktop wallpaper through Noctalia. SDDM follows the laptop display's
+wallpaper by default. The login screen starts with Noctalia's bundled image and
+uses the saved desktop wallpaper from the next login onward.
+
+To declare a different initial wallpaper or a separate SDDM wallpaper, place an
+image in the repository and set the desired host option in
+`modules/hosts/t480/configuration.nix`, adjusting the paths:
 
 ```nix
+t480.desktopWallpaper = ./desktop-wallpaper.png;
 t480.sddmWallpaper = ./login-wallpaper.png;
 ```
 
-Stage the image with Git before building. The image is copied to the Nix store,
-which is readable by local users, so do not use a private image.
+Leave `t480.sddmWallpaper` unset (or set it to `null`) to follow desktop selections.
+Noctalia remembers GUI selections across rebuilds. Stage repository images with
+Git before building. Declarative images are stored in the publicly readable Nix
+store, and synchronized images are visible on the login screen.
 
 ### Play local music and use a USB DAC
 
