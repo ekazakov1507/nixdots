@@ -26,6 +26,7 @@ repository's placeholder values over the installed machine's generated values.
 | Input versions and cache | `flake.nix` and `flake.lock` |
 | Hostname and selected features | `modules/hosts/t480/configuration.nix` |
 | Disk layout and subvolumes | `modules/hosts/t480/disko.nix` |
+| Home directory snapshots and retention | `modules/features/snapper.nix` |
 | Time zone, locale, system packages, keyboard, networking, audio | `modules/features/base.nix` |
 | TLP, Bluetooth, firmware, zram | `modules/features/laptop.nix` |
 | Niri keyboard shortcuts, layout and terminal settings | `modules/features/user.nix` |
@@ -124,6 +125,49 @@ normal rebuild.** Do not run the live installer to apply updates: it erases the
 selected disk. Plan and back up any disk migration separately, and test boot
 changes with recovery media available. The current `/boot` is a separate ext4
 filesystem read by Libreboot's GRUB payload; this is not an EFI setup.
+
+### Recover user files with Snapper
+
+The `home` Snapper configuration takes read-only snapshots of the existing
+Btrfs `/home` subvolume. They include personal files and hidden application
+data on that subvolume. Snapper stores them at `/home/.snapshots` on the same
+SSD, with root-only access; a disk failure or reinstall that formats the disk
+can destroy every copy. Nested subvolumes are excluded by Btrfs.
+
+Snapshots are taken hourly while the laptop is running, with a catch-up run
+after a missed timer. Cleanup runs hourly and keeps up to 12 hourly, 7 daily,
+4 weekly and 3 monthly timeline snapshots. Manual snapshots using the number
+cleanup algorithm have their own retention of up to 5 ordinary and 2 important
+snapshots. Snapper can shorten retention when free space falls below 15%; this
+is a cleanup target, not a guaranteed disk-space reservation.
+
+After rebuilding, create a first snapshot and verify both timers:
+
+```bash
+findmnt /home
+sudo btrfs subvolume show /home/.snapshots
+sudo snapper -c home create --cleanup-algorithm number --description "Initial home snapshot"
+sudo snapper -c home list
+systemctl list-timers 'snapper-*'
+```
+
+Before a major change to personal files, make a manual snapshot:
+
+```bash
+sudo snapper -c home create --cleanup-algorithm number --description "Before changes"
+```
+
+To recover a file, find the snapshot number with `sudo snapper -c home list`.
+For example, copy a document from snapshot 42 into a new filename (replace
+the paths and number with the ones for your file):
+
+```bash
+sudo cp -a --no-clobber /home/.snapshots/42/snapshot/user/Documents/report.md ~/Documents/report.recovered.md
+```
+
+Check the recovered copy before replacing the current file. Monitor shared
+disk space with `sudo btrfs filesystem usage /home`. Use NixOS generations
+for system configuration rollback and Snapper for recovery of user files.
 
 ## Apply a change on the installed laptop
 

@@ -29,6 +29,7 @@ The files `modules/hosts/t480/_disk-device.nix` and `modules/hosts/t480/_hardwar
 - Hostname: `t480`
 - Boot: Libreboot GRUB payload loading NixOS-generated `/boot/grub/grub.cfg`
 - Filesystem: unencrypted `/boot` and Btrfs with `@`, `@home`, and `@nix` subvolumes
+- File recovery: hourly Snapper snapshots of `/home` with automatic cleanup
 - Desktop: Niri
 - Shell: Noctalia
 - Login manager: SDDM with the `t480-noctalia` theme
