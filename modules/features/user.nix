@@ -72,21 +72,28 @@
 
         home.sessionVariables.TERMINAL = "kitty";
 
-        xdg.configFile."ranger/rc.conf".text = ''
-          set preview_images true
-          set preview_images_method kitty
-        '';
+        programs.ranger = {
+          enable = true;
+          settings = {
+            preview_images = true;
+            preview_images_method = "kitty";
+          };
+        };
 
-        xdg.configFile."zathura/zathurarc".text = ''
-          set font "sans-serif 14"
-          set adjust-open width
-          set recolor true
-          set recolor-lightcolor "#111820"
-          set recolor-darkcolor "#edf4ef"
-          set recolor-keephue true
-          set recolor-reverse-video true
-          set selection-clipboard clipboard
-        '';
+        programs.zathura = {
+          enable = true;
+          package = pkgs.zathura.override { useMupdf = true; };
+          options = {
+            font = "sans-serif 14";
+            adjust-open = "width";
+            recolor = true;
+            recolor-lightcolor = "#111820";
+            recolor-darkcolor = "#edf4ef";
+            recolor-keephue = true;
+            recolor-reverse-video = true;
+            selection-clipboard = "clipboard";
+          };
+        };
 
         xdg.configFile."niri/config.kdl".text = ''
           input {
@@ -268,155 +275,146 @@
           }
         '';
 
-        xdg.configFile."waybar/config.jsonc".text = ''
-          {
-            "layer": "top",
-            "position": "top",
-            "height": 34,
-            "spacing": 8,
-            "margin-top": 8,
-            "margin-left": 10,
-            "margin-right": 10,
-            "modules-left": [
-              "niri/workspaces"
-            ],
-            "modules-center": [
-              "niri/window"
-            ],
-            "modules-right": [
-              "tray",
-              "network",
-              "pulseaudio",
-              "battery",
-              "battery#bat0",
-              "battery#bat1",
-              "clock"
-            ],
-            "niri/workspaces": {
-              "format": "{icon}",
-              "format-icons": {
-                "active": "[*]",
-                "default": "[ ]"
-              }
-            },
-            "niri/window": {
-              "format": "{}",
-              "icon": false,
-              "separate-outputs": true,
-              "max-length": 70
-            },
-            "tray": {
-              "spacing": 10
-            },
-            "network": {
-              "format-wifi": "NET {essid} {signalStrength}%",
-              "format-ethernet": "NET wired",
-              "format-disconnected": "NET down",
-              "tooltip-format": "{ifname}"
-            },
-            "pulseaudio": {
-              "format": "VOL {volume}%",
-              "format-muted": "VOL mute",
-              "scroll-step": 5
-            },
-            "battery": {
-              "interval": 10,
-              "states": {
-                "warning": 30,
-                "critical": 15
-              },
-              "format": "TOT {capacity}%",
-              "format-charging": "TOT {capacity}% +",
-              "format-plugged": "TOT {capacity}% AC",
-              "format-full": "TOT full",
-              "tooltip-format": "Total {capacity}% {time}"
-            },
-            "battery#bat0": {
-              "bat": "BAT0",
-              "interval": 10,
-              "states": {
-                "warning": 30,
-                "critical": 15
-              },
-              "format": "BAT0 {capacity}%",
-              "format-charging": "BAT0 {capacity}% +",
-              "format-plugged": "BAT0 {capacity}% AC",
-              "format-full": "BAT0 full",
-              "tooltip-format": "BAT0 {capacity}% {time}"
-            },
-            "battery#bat1": {
-              "bat": "BAT1",
-              "interval": 10,
-              "states": {
-                "warning": 30,
-                "critical": 15
-              },
-              "format": "BAT1 {capacity}%",
-              "format-charging": "BAT1 {capacity}% +",
-              "format-plugged": "BAT1 {capacity}% AC",
-              "format-full": "BAT1 full",
-              "tooltip-format": "BAT1 {capacity}% {time}"
-            },
-            "clock": {
-              "format": "{:%a %d %b  %H:%M}"
+        # Optional fallback bar; Noctalia remains the active desktop shell.
+        programs.waybar = {
+          enable = true;
+          systemd.enable = false;
+          settings.mainBar = {
+            layer = "top";
+            position = "top";
+            height = 34;
+            spacing = 8;
+            margin-top = 8;
+            margin-left = 10;
+            margin-right = 10;
+            modules-left = [ "niri/workspaces" ];
+            modules-center = [ "niri/window" ];
+            modules-right = [ "tray" "network" "pulseaudio" "battery" "battery#bat0" "battery#bat1" "clock" ];
+            "niri/workspaces" = {
+              format = "{icon}";
+              format-icons = {
+                active = "[*]";
+                default = "[ ]";
+              };
+            };
+            "niri/window" = {
+              format = "{}";
+              icon = false;
+              separate-outputs = true;
+              max-length = 70;
+            };
+            tray = {
+              spacing = 10;
+            };
+            network = {
+              format-wifi = "NET {essid} {signalStrength}%";
+              format-ethernet = "NET wired";
+              format-disconnected = "NET down";
+              tooltip-format = "{ifname}";
+            };
+            pulseaudio = {
+              format = "VOL {volume}%";
+              format-muted = "VOL mute";
+              scroll-step = 5;
+            };
+            battery = {
+              interval = 10;
+              states = {
+                warning = 30;
+                critical = 15;
+              };
+              format = "TOT {capacity}%";
+              format-charging = "TOT {capacity}% +";
+              format-plugged = "TOT {capacity}% AC";
+              format-full = "TOT full";
+              tooltip-format = "Total {capacity}% {time}";
+            };
+            "battery#bat0" = {
+              bat = "BAT0";
+              interval = 10;
+              states = {
+                warning = 30;
+                critical = 15;
+              };
+              format = "BAT0 {capacity}%";
+              format-charging = "BAT0 {capacity}% +";
+              format-plugged = "BAT0 {capacity}% AC";
+              format-full = "BAT0 full";
+              tooltip-format = "BAT0 {capacity}% {time}";
+            };
+            "battery#bat1" = {
+              bat = "BAT1";
+              interval = 10;
+              states = {
+                warning = 30;
+                critical = 15;
+              };
+              format = "BAT1 {capacity}%";
+              format-charging = "BAT1 {capacity}% +";
+              format-plugged = "BAT1 {capacity}% AC";
+              format-full = "BAT1 full";
+              tooltip-format = "BAT1 {capacity}% {time}";
+            };
+            clock = {
+              format = "{:%a %d %b  %H:%M}";
+            };
+          };
+
+          style = ''
+            * {
+              border: none;
+              border-radius: 0;
+              font-family: sans-serif;
+              font-size: 13px;
+              min-height: 0;
             }
-          }
-        '';
 
-        xdg.configFile."waybar/style.css".text = ''
-          * {
-            border: none;
-            border-radius: 0;
-            font-family: sans-serif;
-            font-size: 13px;
-            min-height: 0;
-          }
+            window#waybar {
+              background: rgba(20, 24, 28, 0.92);
+              color: #e6edf3;
+            }
 
-          window#waybar {
-            background: rgba(20, 24, 28, 0.92);
-            color: #e6edf3;
-          }
+            #workspaces,
+            #window,
+            #tray,
+            #network,
+            #pulseaudio,
+            #battery,
+            #clock {
+              background: #1f252c;
+              border-radius: 10px;
+              margin: 6px 0;
+              padding: 4px 10px;
+            }
 
-          #workspaces,
-          #window,
-          #tray,
-          #network,
-          #pulseaudio,
-          #battery,
-          #clock {
-            background: #1f252c;
-            border-radius: 10px;
-            margin: 6px 0;
-            padding: 4px 10px;
-          }
+            #workspaces button {
+              color: #8b949e;
+              padding: 0 6px;
+            }
 
-          #workspaces button {
-            color: #8b949e;
-            padding: 0 6px;
-          }
+            #workspaces button.active,
+            #workspaces button.focused {
+              color: #f0f6fc;
+            }
 
-          #workspaces button.active,
-          #workspaces button.focused {
-            color: #f0f6fc;
-          }
+            #window {
+              color: #9bd1ff;
+            }
 
-          #window {
-            color: #9bd1ff;
-          }
+            #battery.warning {
+              color: #f7b955;
+            }
 
-          #battery.warning {
-            color: #f7b955;
-          }
+            #battery.critical {
+              color: #ff7b72;
+            }
 
-          #battery.critical {
-            color: #ff7b72;
-          }
-
-          #battery.charging,
-          #battery.plugged {
-            color: #7ee787;
-          }
-        '';
+            #battery.charging,
+            #battery.plugged {
+              color: #7ee787;
+            }
+          '';
+        };
 
         programs.bash.enable = true;
         programs.git.enable = true;

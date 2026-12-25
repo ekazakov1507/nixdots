@@ -71,16 +71,13 @@
       obsidian
       playerctl
       pavucontrol
-      ranger
       swaybg
       swaylock
       transmission_4-gtk
-      waybar
       wev
       wl-clipboard
       wireplumber
       xwayland-satellite
-      (zathura.override { useMupdf = true; })
     ];
   };
 }

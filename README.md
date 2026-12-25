@@ -12,7 +12,8 @@ It uses SDDM for login and Home Manager for user settings.
 | Install a desktop application | [`desktop/niri.nix`](modules/features/desktop/niri.nix) | `environment.systemPackages`, `programs` |
 | Install a system-wide CLI tool | [`base.nix`](modules/features/base.nix) | `environment.systemPackages` |
 | Change default apps (browser, PDF, images, etc.) | [`desktop/niri.nix`](modules/features/desktop/niri.nix) | `xdg.mime.defaultApplications` |
-| Configure Kitty, Ranger or Zathura | [`user.nix`](modules/features/user.nix) | `programs.kitty`, `xdg.configFile` |
+| Configure Kitty, Ranger or Zathura | [`user.nix`](modules/features/user.nix) | `programs.kitty`, `programs.ranger`, `programs.zathura` |
+| Configure the optional fallback bar | [`user.nix`](modules/features/user.nix) | `programs.waybar` |
 | Change my account or user groups | [`user.nix`](modules/features/user.nix) | `users.users`, `home-manager.users` |
 | Add or change a keyboard shortcut | [`user.nix`](modules/features/user.nix) | Niri `binds` |
 | Change keyboard layout or swap Ctrl/Caps Lock | [`base.nix`](modules/features/base.nix) | `services.xserver.xkb` |
@@ -22,7 +23,7 @@ It uses SDDM for login and Home Manager for user settings.
 | Customize the login screen | [`display/sddm.nix`](modules/features/display/sddm.nix), [`sddm-theme/`](modules/features/display/sddm-theme/) | SDDM and local theme |
 | Change the wallpaper | [Wallpaper settings](docs/FLAKE_MAINTENANCE.md#change-wallpapers) | Noctalia GUI, `t480.sddmWallpaper` |
 | Configure sound or a USB DAC | [`base.nix`](modules/features/base.nix) | `services.pipewire` |
-| Configure MPD, MPC or RMPC | [`music.nix`](modules/features/music.nix) | MPD and user packages |
+| Configure MPD, MPC or RMPC | [`music.nix`](modules/features/music.nix) | `services.mpd`, `programs.rmpc` |
 | Configure networking, timezone or locale | [`base.nix`](modules/features/base.nix) | `networking`, `time`, `i18n` |
 | Configure firewall and security | [`security.nix`](modules/features/security.nix) | nftables, firewall |
 | Configure the VPN client | [`vpn.nix`](modules/features/vpn.nix) | `programs.throne` |
@@ -59,6 +60,13 @@ dedicated module (Kitty, Nixvim, Throne) are configured in their respective sect
 - [`modules/hosts/t480/default.nix`](modules/hosts/t480/default.nix) exposes the `t480` system, and `configuration.nix` selects the features it uses.
 - To add a feature, create a module under `modules/features/`, expose it as `flake.nixosModules.<name>` and import `self.nixosModules.<name>` in the host configuration.
 - Home Manager manages the user's packages and configuration files. Edit the Nix source for persistent changes to generated files under `~/.config`.
+
+### Declarative configuration
+
+- Prefer native NixOS and Home Manager options for packages, services, and settings.
+- Niri uses Nix-generated KDL, Noctalia uses generated TOML, and the SDDM theme uses packaged QML. Noctalia v5 is a native shell with no Quickshell configuration.
+- Systemd tmpfiles creates the music directory. The live installer and validation checks use shell scripts for their operational tasks.
+- User data, VPN credentials, device identities, and application preferences changed through their GUIs can remain local. Noctalia's local GUI overrides can take precedence over its declarative defaults.
 
 ## Installed applications
 

@@ -4,26 +4,19 @@
     let
       themeName = "t480-noctalia";
       visual = config.t480.visualAccessibility;
-      sddmTheme = pkgs.stdenvNoCC.mkDerivation {
-        pname = "${themeName}-sddm-theme";
-        version = "1.0.0";
-        src = ./sddm-theme;
-
-        dontConfigure = true;
-        dontBuild = true;
-
-        installPhase = ''
-          runHook preInstall
-
-          mkdir -p "$out/share/sddm/themes/${themeName}"
-          cp -r . "$out/share/sddm/themes/${themeName}/"
-          substituteInPlace "$out/share/sddm/themes/${themeName}/theme.conf" \
-            --replace-fail "@loginScale@" "${toString visual.loginScale}" \
-            --replace-fail "@backgroundImage@" ${lib.escapeShellArg (if config.t480.sddmWallpaper == null then "" else toString (builtins.path { path = config.t480.sddmWallpaper; name = "sddm-wallpaper"; }))}
-
-          runHook postInstall
-        '';
+      themeDirectory = "share/sddm/themes/${themeName}";
+      wallpaper = lib.optionalString (config.t480.sddmWallpaper != null) (
+        toString (builtins.path { path = config.t480.sddmWallpaper; name = "sddm-wallpaper"; })
+      );
+      themeConfig = pkgs.replaceVars ./sddm-theme/theme.conf {
+        loginScale = toString visual.loginScale;
+        backgroundImage = wallpaper;
       };
+      sddmTheme = pkgs.linkFarm "${themeName}-sddm-theme" [
+        { name = "${themeDirectory}/Main.qml"; path = ./sddm-theme/Main.qml; }
+        { name = "${themeDirectory}/metadata.desktop"; path = ./sddm-theme/metadata.desktop; }
+        { name = "${themeDirectory}/theme.conf"; path = themeConfig; }
+      ];
     in
     {
       options.t480.sddmWallpaper = lib.mkOption {

@@ -2,19 +2,15 @@
 {
   flake.nixosModules.music = {
     # Keep MPD in the same user session as PipeWire and Noctalia.
-    home-manager.users.user = { config, lib, pkgs, ... }:
+    home-manager.users.user = { config, pkgs, ... }:
       let
         musicDirectory = "${config.home.homeDirectory}/Music";
       in
       {
-        home.packages = with pkgs; [
-          mpc
-          rmpc
-        ];
+        home.packages = [ pkgs.mpc ];
+        programs.rmpc.enable = true;
 
-        home.activation.createMusicDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          run ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg musicDirectory}
-        '';
+        systemd.user.tmpfiles.rules = [ "d %h/Music - - - -" ];
 
         services.mpd = {
           enable = true;
