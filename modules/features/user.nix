@@ -158,24 +158,26 @@
           }
 
           binds {
-              Mod+Shift+Slash { show-hotkey-overlay; }
+              Mod+Shift+Slash repeat=false { show-hotkey-overlay; }
 
-              Mod+T hotkey-overlay-title="Open terminal" { spawn "kitty"; }
-              Mod+F hotkey-overlay-title="Open file manager" { spawn "thunar"; }
-              Mod+B hotkey-overlay-title="Open browser" { spawn "firefox"; }
-              Mod+M hotkey-overlay-title="Open music player" { spawn "kitty" "rmpc"; }
-              Mod+N hotkey-overlay-title="Open notes (Obsidian)" { spawn "obsidian"; }
-              Mod+Ctrl+Minus { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1"; }
-              Mod+Ctrl+0 { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}"; }
-              Mod+Ctrl+Equal { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1.5"; }
-              Mod+Space hotkey-overlay-title="Open launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+D hotkey-overlay-title="Open launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+S hotkey-overlay-title="Open software launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+Shift+S hotkey-overlay-title="Open control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-              Mod+Comma hotkey-overlay-title="Open settings" { spawn "noctalia" "msg" "settings-toggle"; }
-              Mod+V hotkey-overlay-title="Open clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
-              Mod+C hotkey-overlay-title="Open calculator" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/calc"; }
-              Mod+L hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
+              Mod+S repeat=false hotkey-overlay-title="Open software launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+              Mod+T repeat=false hotkey-overlay-title="Open terminal" { spawn "kitty"; }
+              Mod+F repeat=false hotkey-overlay-title="Open file manager" { spawn "thunar"; }
+              Mod+B repeat=false hotkey-overlay-title="Open browser" { spawn "firefox"; }
+              Mod+M repeat=false hotkey-overlay-title="Open music player" { spawn "kitty" "rmpc"; }
+              Mod+N repeat=false hotkey-overlay-title="Open notes (Obsidian)" { spawn "obsidian"; }
+              Mod+L repeat=false hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
+
+              Mod+Ctrl+Minus repeat=false hotkey-overlay-title="Display scale 100%" { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1"; }
+              Mod+Ctrl+0 repeat=false hotkey-overlay-title="Restore default display scale" { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}"; }
+              Mod+Ctrl+Equal repeat=false hotkey-overlay-title="Display scale 150%" { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1.5"; }
+
+              Mod+Space repeat=false hotkey-overlay-title=null { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+              Mod+D repeat=false hotkey-overlay-title=null { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+              Mod+Shift+S repeat=false hotkey-overlay-title="Open control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+              Mod+Comma repeat=false hotkey-overlay-title="Open settings" { spawn "noctalia" "msg" "settings-toggle"; }
+              Mod+V repeat=false hotkey-overlay-title="Open clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+              Mod+C repeat=false hotkey-overlay-title="Open calculator" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/calc"; }
 
               XF86AudioRaiseVolume allow-when-locked=true {
                   spawn "noctalia" "msg" "volume-up";
@@ -183,14 +185,14 @@
               XF86AudioLowerVolume allow-when-locked=true {
                   spawn "noctalia" "msg" "volume-down";
               }
-              XF86AudioMute allow-when-locked=true {
+              XF86AudioMute repeat=false allow-when-locked=true {
                   spawn "noctalia" "msg" "volume-mute";
               }
-              XF86AudioMicMute allow-when-locked=true {
+              XF86AudioMicMute repeat=false allow-when-locked=true {
                   spawn "noctalia" "msg" "mic-mute";
               }
 
-              XF86AudioPlay allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+              XF86AudioPlay repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
               XF86AudioStop allow-when-locked=true { spawn "noctalia" "msg" "media" "stop"; }
               XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
               XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
@@ -204,7 +206,7 @@
 
               Mod+O repeat=false { toggle-overview; }
               Mod+Q repeat=false { close-window; }
-              Mod+Shift+F { fullscreen-window; }
+              Mod+Shift+F repeat=false { fullscreen-window; }
 
               Mod+Left { focus-column-left; }
               Mod+Down { focus-window-down; }

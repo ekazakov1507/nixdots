@@ -188,9 +188,15 @@ mpc outputs
 | `Super+N` | Obsidian notes |
 | `Super+L` | Lock screen |
 | `Super+Shift+S` | Noctalia control center |
+| `Super+Ctrl+-` | Display scale 100% |
+| `Super+Ctrl+0` | Restore default display scale (125%) |
+| `Super+Ctrl+=` | Display scale 150% |
 | `Super+Alt+H/J/K/L` | Focus windows using Vim-style keys |
 | `Super+Arrow keys` | Focus windows using arrows |
 | `Super+Shift+/` | Show shortcut help |
+
+The software launcher also responds to `Super+Space` and `Super+D`.
+Launcher, lock and toggle shortcuts activate once per key press.
 
 Edit Niri's shortcuts in `modules/features/user.nix`. Keyboard layouts and
 XKB options are shared by Niri, SDDM and the console through
