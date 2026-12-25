@@ -37,7 +37,7 @@ The files `modules/hosts/t480/_disk-device.nix` and `modules/hosts/t480/_hardwar
 
 If you change the username, update `modules/features/user.nix`, `modules/features/editors/lazyvim.nix`, and `modules/features/shell/noctalia.nix`, then run the installer with `T480_USER=<name>`.
 
-The desktop module enables `programs.niri` with UWSM. It keeps a small Niri-oriented package set around the shell, including `alacritty`, `fuzzel`, `brightnessctl`, `playerctl`, `pavucontrol`, and `xwayland-satellite`.
+The desktop module enables `programs.niri` with UWSM. It keeps a small Niri-oriented package set around the shell, including `fuzzel`, `brightnessctl`, `playerctl`, `pavucontrol`, and `xwayland-satellite`. Home Manager configures Kitty as the default terminal with a dark palette and 16-point text.
 
 The everyday application set includes Firefox (default browser), Chromium,
 Obsidian, Transmission (GTK), Ranger, and Thunar (default graphical file manager).
@@ -57,7 +57,8 @@ The base module enables PipeWire with PulseAudio compatibility and `rtkit`, so N
 
 The music module adds a user-session MPD service with PipeWire output, MPC and
 the keyboard-driven RMPC client. Store music in `~/Music` and open RMPC with
-`Super+M`. The MPD MPRIS bridge connects playback to Noctalia's media controls.
+`Super+M`. RMPC automatically detects Kitty's native image protocol for album
+covers. The MPD MPRIS bridge connects playback to Noctalia's media controls.
 Select a connected USB DAC in the audio output menu or with `wpctl`.
 
 The Noctalia module adds:

@@ -76,8 +76,9 @@ t480.visualAccessibility = {
 };
 ```
 
-The available options and defaults are in `accessibility.nix`. Niri terminal
-font settings are separate and live in `user.nix`.
+The available options and defaults are in `accessibility.nix`. Kitty terminal
+font settings live in `user.nix`. Use `Ctrl+Shift+=` and `Ctrl+Shift+-` to
+increase or decrease terminal text size, or `Ctrl+Shift+Backspace` to reset it.
 
 ### Application appearance
 
@@ -111,7 +112,10 @@ mpc update --wait
 rmpc
 ```
 
-`Super+M` also opens RMPC. MPC commands such as `mpc status`, `mpc toggle`,
+`Super+M` also opens RMPC in Kitty, which supports album covers natively.
+RMPC can obtain cover art from embedded metadata or a `cover.jpg`,
+`cover.png`, or `cover.webp` alongside the music files.
+MPC commands such as `mpc status`, `mpc toggle`,
 `mpc next` and `mpc prev` control the same player. The MPD MPRIS bridge enables
 the existing desktop media controls.
 

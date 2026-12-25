@@ -55,10 +55,18 @@
           cursor-size = visual.cursorSize;
         };
 
-        xdg.configFile."alacritty/alacritty.toml".text = ''
-          [font]
-          size = 16.0
-        '';
+        programs.kitty = {
+          enable = true;
+          font.size = 16;
+          settings = {
+            background = "#111820";
+            foreground = "#edf4ef";
+            cursor = "#ffdf6c";
+            background_opacity = "1.0";
+          };
+        };
+
+        home.sessionVariables.TERMINAL = "kitty";
 
         xdg.configFile."zathura/zathurarc".text = ''
           set font "sans-serif 14"
@@ -147,8 +155,8 @@
           binds {
               Mod+Shift+Slash { show-hotkey-overlay; }
 
-              Mod+T hotkey-overlay-title="Open terminal" { spawn "alacritty"; }
-              Mod+M hotkey-overlay-title="Open music player" { spawn "alacritty" "-e" "rmpc"; }
+              Mod+T hotkey-overlay-title="Open terminal" { spawn "kitty"; }
+              Mod+M hotkey-overlay-title="Open music player" { spawn "kitty" "rmpc"; }
               Mod+Ctrl+Minus { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1"; }
               Mod+Ctrl+0 { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}"; }
               Mod+Ctrl+Equal { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1.5"; }

@@ -61,7 +61,6 @@
     };
 
     environment.systemPackages = with pkgs; [
-      alacritty
       brightnessctl
       chromium
       firefox
