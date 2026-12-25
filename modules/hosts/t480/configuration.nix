@@ -10,7 +10,7 @@
       self.nixosModules.accessibility
       self.nixosModules.librebootGrub
       self.nixosModules.laptop
-      self.nixosModules.lazyvim
+      self.nixosModules.nixvim
       self.nixosModules.music
       self.nixosModules.noctaliaShell
       self.nixosModules.niriDesktop

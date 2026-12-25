@@ -33,12 +33,6 @@
     };
 
     programs.git.enable = true;
-    programs.neovim = {
-      enable = true;
-      defaultEditor = true;
-      viAlias = true;
-      vimAlias = true;
-    };
 
     environment.systemPackages = with pkgs; [
       curl
@@ -46,7 +40,6 @@
       htop
       pciutils
       usbutils
-      vim
       wget
     ];
   };

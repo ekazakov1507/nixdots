@@ -38,7 +38,7 @@ repository's placeholder values over the installed machine's generated values.
 | Noctalia settings and battery widgets | `modules/features/shell/noctalia.nix` |
 | SDDM settings and theme | `modules/features/display/sddm.nix` and `modules/features/display/sddm-theme/` |
 | Shared display, text, cursor and login scaling | `modules/features/accessibility.nix` |
-| LazyVim configuration | `modules/features/editors/lazyvim.nix` |
+| Nixvim configuration, plugins and language tooling | `modules/features/editors/nixvim.nix` |
 | Libreboot GRUB configuration | `modules/features/boot/libreboot.nix` |
 | Installer and its tests | `scripts/live-install-t480.sh` and `tests/installer.sh` |
 

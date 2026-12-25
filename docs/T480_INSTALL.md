@@ -18,7 +18,7 @@ even if your user account has a password.
 - Login screen: SDDM with the local `t480-noctalia` theme
 - Power: TLP with its profiles daemon, thermald, upower, and zram swap
 - Battery UI: separate BAT0 and BAT1 percentage/charging widgets in Noctalia
-- Editor: Neovim with LazyVim bootstrap
+- Editor: Neovim with declarative Nixvim configuration
 
 The `main` branch installs an unencrypted `t480` system and has not yet been
 boot-tested on the T480. Do not use this branch to rebuild an existing encrypted
@@ -377,7 +377,8 @@ Start Neovim:
 nvim
 ```
 
-The first LazyVim launch may download plugins, so it needs internet access.
+Nix installs the editor and its plugins during the system build. Run
+`:checkhealth` in Neovim to verify the setup.
 
 ## 12. Commit Generated Machine Files
 

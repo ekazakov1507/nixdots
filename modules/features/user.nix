@@ -57,7 +57,11 @@
 
         programs.kitty = {
           enable = true;
-          font.size = 16;
+          font = {
+            name = "JetBrainsMono Nerd Font";
+            package = pkgs.nerd-fonts.jetbrains-mono;
+            size = 16;
+          };
           settings = {
             background = "#111820";
             foreground = "#edf4ef";

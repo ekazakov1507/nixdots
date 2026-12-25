@@ -28,7 +28,7 @@ It uses SDDM for login and Home Manager for user settings.
 | Configure the VPN client | [`vpn.nix`](modules/features/vpn.nix) | `programs.throne` |
 | Configure snapshots and retention | [`snapper.nix`](modules/features/snapper.nix) | `services.snapper` |
 | Configure battery, Bluetooth or power | [`laptop.nix`](modules/features/laptop.nix) | TLP, thermald, hardware, zram |
-| Configure Neovim or LazyVim | [`editors/lazyvim.nix`](modules/features/editors/lazyvim.nix) | Neovim and its tools |
+| Configure Neovim, plugins or LSP | [`editors/nixvim.nix`](modules/features/editors/nixvim.nix) | `programs.nixvim`, `plugins`, `lsp`, `keymaps` |
 | Enable a feature or a host-specific service | [`t480/configuration.nix`](modules/hosts/t480/configuration.nix) | `imports`, NixOS options |
 | Change disk layout | [`t480/disko.nix`](modules/hosts/t480/disko.nix) | Disko partitions and Btrfs subvolumes |
 | Change boot configuration | [`boot/libreboot.nix`](modules/features/boot/libreboot.nix) | GRUB |
@@ -50,7 +50,7 @@ home.packages = with pkgs; [
 
 Keep the existing packages when editing the list. Desktop applications such as
 Firefox and Obsidian already live in `desktop/niri.nix`. Applications with a
-dedicated module (Kitty, LazyVim, Throne) are configured in their respective sections.
+dedicated module (Kitty, Nixvim, Throne) are configured in their respective sections.
 
 ### How the flake fits together
 
@@ -65,7 +65,7 @@ dedicated module (Kitty, LazyVim, Throne) are configured in their respective sec
 - Web and notes — Firefox, Chromium, Obsidian.
 - Files and downloads — Thunar, Ranger (Kitty image previews), Transmission.
 - Reading and media — Zathura (PDF), imv (images), MPV (video), RMPC (music).
-- Terminal and development — Kitty, Neovim with LazyVim.
+- Terminal and development — Kitty, Neovim with Nixvim.
 - Networking — Throne VPN.
 
 ## Apply changes on the T480
@@ -113,6 +113,29 @@ For recovery of personal files, use `sudo snapper -c home list` and the
 Kitty font size changes with `Ctrl+Shift+=` and `Ctrl+Shift+-`.
 `Ctrl+Shift+Backspace` resets it. Use `wev` to inspect key symbols when adding shortcuts.
 
+### Neovim
+
+Plugins, language servers, Tree-sitter parsers, formatters and linters are managed
+by [Nixvim](https://nix-community.github.io/nixvim/26.05/). Edit
+[`editors/nixvim.nix`](modules/features/editors/nixvim.nix) and rebuild to change them.
+Space is the leader key.
+
+| Shortcut | Action |
+| --- | --- |
+| `Space e` | File explorer |
+| `Space Space` or `Space f f` | Find files |
+| `Space s g` | Search text |
+| `Space f b` | Find open buffers |
+| `Space g g` | LazyGit |
+| `Space c f` | Format current file |
+| `Space c r` | Rename symbol |
+| `Space c a` | Code actions |
+| `Space x x` | Diagnostics |
+| `gd` / `gr` / `K` | Definition / references / documentation |
+
+Run `nvim` after rebuilding. Press Space and wait briefly to see available
+shortcuts in Which-key. Run `:checkhealth` to inspect the editor setup.
+
 ## Roadmap
 
 ### Configured
@@ -124,10 +147,12 @@ Kitty font size changes with `Ctrl+Shift+=` and `Ctrl+Shift+-`.
 - [x] Hourly home snapshots with Snapper.
 - [x] nftables firewall and Throne VPN with TUN support.
 - [x] Mnemonic Niri shortcuts and configuration checks.
+- [x] Declarative Neovim with Nixvim, Nix/Lua LSP and keyboard-friendly tooling.
 
 ### Next / pending verification
 
 - [ ] Check the latest configuration, shortcuts and scaling on the T480.
+- [ ] Verify Neovim startup, shortcuts, LSP and formatting on the laptop.
 - [ ] Test Snapper recovery, USB DAC playback and VPN connectivity on the laptop.
 - [ ] Review the Libreboot version for Fn/left Ctrl swap support.
 - [ ] Continue security hardening (listening services, AppArmor and automatic screen lock).

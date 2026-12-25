@@ -19,6 +19,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Keep Nixvim's tested nixpkgs revision for plugin compatibility.
+    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
