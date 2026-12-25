@@ -1,13 +1,6 @@
 {
   description = "NixOS flake bootstrap for Lenovo ThinkPad T480";
 
-  nixConfig = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
@@ -29,9 +22,12 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
+    # This NixOS channel revision provides a cached Noctalia 5.4.1 binary.
+    nixpkgs-noctalia.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
+
     noctalia = {
       url = "github:noctalia-dev/noctalia/v5.4.1";
-      # Keep upstream's nixpkgs input so its binary-cache builds can be reused.
+      inputs.nixpkgs.follows = "nixpkgs-noctalia";
     };
   };
 

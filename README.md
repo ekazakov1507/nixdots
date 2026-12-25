@@ -64,6 +64,7 @@ dedicated module (Kitty, Nixvim, Throne) are configured in their respective sect
 ### Declarative configuration
 
 - Prefer native NixOS and Home Manager options for packages, services, and settings.
+- Noctalia 5.4.1 uses a pinned Nixpkgs build available from `cache.nixos.org`, with its matching upstream Home Manager module. The `nixpkgs-noctalia` input pins that package separately.
 - Niri uses Nix-generated KDL, Noctalia uses generated TOML, and the SDDM theme uses packaged QML. Noctalia v5 is a native shell with no Quickshell configuration.
 - Systemd tmpfiles creates the music directory. The live installer and validation checks use shell scripts for their operational tasks.
 - User data, VPN credentials, device identities, and application preferences changed through their GUIs can remain local. Noctalia's local GUI overrides can take precedence over its declarative defaults.

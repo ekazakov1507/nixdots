@@ -4,7 +4,8 @@
     let
       # Keep this in sync with modules/features/user.nix until user settings are centralized.
       username = "user";
-      noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # Use the Nixpkgs binary from cache.nixos.org and the matching upstream module.
+      noctaliaPackage = inputs.nixpkgs-noctalia.legacyPackages.${pkgs.stdenv.hostPlatform.system}.noctalia;
       visual = config.t480.visualAccessibility;
     in
     {

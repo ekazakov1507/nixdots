@@ -239,7 +239,7 @@ bash scripts/live-install-t480.sh /dev/sda
 
 Expected prompts:
 
-- Nix may ask whether to accept flake configuration for the Noctalia binary cache. Answer yes.
+- Noctalia uses a pinned Nixpkgs package from the official NixOS binary cache.
 - Before any formatting, the script shows the disk and requires you to type `ERASE <disk>` exactly, for example `ERASE /dev/nvme0n1`. Check the model, serial, and size against your intended internal disk first.
 - No disk-encryption passphrase is requested; this layout is unencrypted.
 - `nixos-install` may ask for a root password.
