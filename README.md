@@ -1,7 +1,7 @@
 # nixdots — ThinkPad T480
 
 Personal NixOS configuration for a Libreboot T480. The desktop uses Niri,
-Noctalia and Kitty, with dark themes, keyboard navigation and 125% display scaling.
+Noctalia and Kitty, with dark themes, keyboard navigation and 100% default display scaling.
 It uses SDDM for login and Home Manager for user settings.
 
 ## Where do I make changes?
@@ -111,7 +111,7 @@ For recovery of personal files, use `sudo snapper -c home list` and the
 | `Super+N` | Obsidian |
 | `Super+L` | Lock screen |
 | `Super+Shift+S` | Control center |
-| `Super+Ctrl+-` / `Super+Ctrl+0` / `Super+Ctrl+=` | Display scale 100% / default 125% / 150% |
+| `Super+Ctrl+-` / `Super+Ctrl+0` / `Super+Ctrl+=` | Display scale 100% / default 100% / 150% |
 | `Super+Alt+H/J/K/L` or `Super+Arrow keys` | Focus windows |
 | `Super+1` … `9` | Switch workspace |
 | `Super+Shift+F` | Fullscreen |

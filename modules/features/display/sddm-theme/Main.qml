@@ -17,7 +17,7 @@ Rectangle {
     property color warmAccentColor: config.WarmAccentColor || "#f2c66d"
     property color dangerColor: config.DangerColor || "#ff6f61"
     property string errorText: ""
-    property real uiScale: Number(config.LoginScale || 1.25)
+    property real uiScale: Number(config.LoginScale || 1.0)
 
     function scaled(value) {
         return Math.round(value * uiScale)
