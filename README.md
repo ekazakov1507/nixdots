@@ -41,6 +41,7 @@ The desktop module enables `programs.niri` with UWSM. It keeps a small Niri-orie
 
 The everyday application set includes Firefox (default browser), Chromium,
 Obsidian, Transmission (GTK), Ranger, and Thunar (default graphical file manager).
+Ranger displays image previews directly in Kitty's terminal preview pane.
 Zathura, imv, and MPV are the default viewers for PDF documents, common images,
 and common video formats respectively. Zathura opens at page width with a dark
 reading palette; `Ctrl+r` toggles document recoloring.

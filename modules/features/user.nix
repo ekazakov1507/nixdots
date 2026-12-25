@@ -68,6 +68,11 @@
 
         home.sessionVariables.TERMINAL = "kitty";
 
+        xdg.configFile."ranger/rc.conf".text = ''
+          set preview_images true
+          set preview_images_method kitty
+        '';
+
         xdg.configFile."zathura/zathurarc".text = ''
           set font "sans-serif 14"
           set adjust-open width
