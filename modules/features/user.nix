@@ -60,6 +60,17 @@
           size = 16.0
         '';
 
+        xdg.configFile."zathura/zathurarc".text = ''
+          set font "sans-serif 14"
+          set adjust-open width
+          set recolor true
+          set recolor-lightcolor "#111820"
+          set recolor-darkcolor "#edf4ef"
+          set recolor-keephue true
+          set recolor-reverse-video true
+          set selection-clipboard clipboard
+        '';
+
         xdg.configFile."niri/config.kdl".text = ''
           input {
               keyboard {

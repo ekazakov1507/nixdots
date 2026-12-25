@@ -18,6 +18,19 @@
       "inode/directory" = "thunar.desktop";
       "application/x-bittorrent" = "transmission-gtk.desktop";
       "x-scheme-handler/magnet" = "transmission-gtk.desktop";
+      "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+      "image/jpeg" = "imv.desktop";
+      "image/png" = "imv.desktop";
+      "image/gif" = "imv.desktop";
+      "image/bmp" = "imv.desktop";
+      "image/tiff" = "imv.desktop";
+      "image/webp" = "imv.desktop";
+      "video/mp4" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";
+      "video/webm" = "mpv.desktop";
+      "video/mpeg" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
     };
 
     programs.uwsm = {
@@ -53,7 +66,9 @@
       chromium
       firefox
       fuzzel
+      imv
       libnotify
+      mpv
       obsidian
       playerctl
       pavucontrol
@@ -66,6 +81,7 @@
       wl-clipboard
       wireplumber
       xwayland-satellite
+      (zathura.override { useMupdf = true; })
     ];
   };
 }
