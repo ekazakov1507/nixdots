@@ -178,6 +178,20 @@ mpc outputs
 
 ### Change shortcuts and keyboard layouts
 
+| Shortcut | Action |
+| --- | --- |
+| `Super+S` | Software launcher |
+| `Super+T` | Kitty terminal |
+| `Super+F` | Thunar file manager |
+| `Super+B` | Firefox browser |
+| `Super+M` | RMPC music player |
+| `Super+N` | Obsidian notes |
+| `Super+L` | Lock screen |
+| `Super+Shift+S` | Noctalia control center |
+| `Super+Alt+H/J/K/L` | Focus windows using Vim-style keys |
+| `Super+Arrow keys` | Focus windows using arrows |
+| `Super+Shift+/` | Show shortcut help |
+
 Edit Niri's shortcuts in `modules/features/user.nix`. Keyboard layouts and
 XKB options are shared by Niri, SDDM and the console through
 `services.xserver.xkb` in `modules/features/base.nix`. The `ctrl:swapcaps`

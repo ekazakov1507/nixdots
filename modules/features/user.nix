@@ -161,17 +161,21 @@
               Mod+Shift+Slash { show-hotkey-overlay; }
 
               Mod+T hotkey-overlay-title="Open terminal" { spawn "kitty"; }
+              Mod+F hotkey-overlay-title="Open file manager" { spawn "thunar"; }
+              Mod+B hotkey-overlay-title="Open browser" { spawn "firefox"; }
               Mod+M hotkey-overlay-title="Open music player" { spawn "kitty" "rmpc"; }
+              Mod+N hotkey-overlay-title="Open notes (Obsidian)" { spawn "obsidian"; }
               Mod+Ctrl+Minus { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1"; }
               Mod+Ctrl+0 { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}"; }
               Mod+Ctrl+Equal { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1.5"; }
               Mod+Space hotkey-overlay-title="Open launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
               Mod+D hotkey-overlay-title="Open launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+S hotkey-overlay-title="Open control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+              Mod+S hotkey-overlay-title="Open software launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+              Mod+Shift+S hotkey-overlay-title="Open control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
               Mod+Comma hotkey-overlay-title="Open settings" { spawn "noctalia" "msg" "settings-toggle"; }
               Mod+V hotkey-overlay-title="Open clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
               Mod+C hotkey-overlay-title="Open calculator" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/calc"; }
-              Super+Alt+L hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
+              Mod+L hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
 
               XF86AudioRaiseVolume allow-when-locked=true {
                   spawn "noctalia" "msg" "volume-up";
@@ -206,10 +210,10 @@
               Mod+Down { focus-window-down; }
               Mod+Up { focus-window-up; }
               Mod+Right { focus-column-right; }
-              Mod+H { focus-column-left; }
-              Mod+J { focus-window-down; }
-              Mod+K { focus-window-up; }
-              Mod+L { focus-column-right; }
+              Mod+Alt+H { focus-column-left; }
+              Mod+Alt+J { focus-window-down; }
+              Mod+Alt+K { focus-window-up; }
+              Mod+Alt+L { focus-column-right; }
 
               Mod+Ctrl+Left { move-column-left; }
               Mod+Ctrl+Down { move-window-down; }
