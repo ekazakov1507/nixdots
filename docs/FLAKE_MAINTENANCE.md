@@ -28,6 +28,7 @@ repository's placeholder values over the installed machine's generated values.
 | Disk layout and subvolumes | `modules/hosts/t480/disko.nix` |
 | Home directory snapshots and retention | `modules/features/snapper.nix` |
 | Time zone, locale, system packages, keyboard, networking, audio | `modules/features/base.nix` |
+| Firewall and system security | `modules/features/security.nix` |
 | Music library, MPD, MPC and RMPC | `modules/features/music.nix` |
 | TLP, Bluetooth, firmware, zram | `modules/features/laptop.nix` |
 | Niri keyboard shortcuts, layout and terminal settings | `modules/features/user.nix` |
@@ -62,6 +63,22 @@ environment.systemPackages = with pkgs; [
 
 Keep the other existing entries: this is an excerpt, not a replacement list.
 Desktop-specific packages can instead go in the list in `desktop/niri.nix`.
+
+### Firewall
+
+The built-in NixOS firewall uses nftables for IPv4 and IPv6. TCP and UDP
+port exceptions can be configured in `modules/features/security.nix`.
+The lists start empty; individual NixOS service modules may also add their
+own exceptions. Established connections and normal outgoing traffic remain
+allowed, so browsing and ordinary network access work on public Wi-Fi as well
+as at home.
+
+After rebuilding, inspect the active rules and listening sockets:
+
+```bash
+sudo nft list ruleset
+sudo ss -lntup
+```
 
 ### Change sizes
 

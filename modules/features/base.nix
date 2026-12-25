@@ -21,7 +21,6 @@
     };
     console.useXkbConfig = true;
 
-    networking.firewall.enable = true;
     networking.networkmanager.enable = true;
 
     security.rtkit.enable = true;

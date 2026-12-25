@@ -15,6 +15,7 @@
       self.nixosModules.noctaliaShell
       self.nixosModules.niriDesktop
       self.nixosModules.sddmDisplay
+      self.nixosModules.security
       self.nixosModules.homeSnapshots
       self.nixosModules.user
       self.nixosModules.t480Disko
