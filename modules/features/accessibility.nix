@@ -48,19 +48,19 @@
 
         focusRingWidth = mkOption {
           type = types.ints.positive;
-          default = 7;
+          default = 2;
           description = "Niri keyboard-focus ring width in logical pixels.";
         };
 
         focusRingActiveColor = mkOption {
           type = types.str;
-          default = "#ffdf6c";
+          default = "#edf4ef";
           description = "High-visibility colour for the focused Niri window.";
         };
 
         focusRingInactiveColor = mkOption {
           type = types.str;
-          default = "#9aa4ad";
+          default = "#505050";
           description = "Colour for unfocused Niri windows.";
         };
 
