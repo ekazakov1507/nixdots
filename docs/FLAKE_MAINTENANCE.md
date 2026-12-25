@@ -28,6 +28,7 @@ repository's placeholder values over the installed machine's generated values.
 | Disk layout and subvolumes | `modules/hosts/t480/disko.nix` |
 | Home directory snapshots and retention | `modules/features/snapper.nix` |
 | Time zone, locale, system packages, keyboard, networking, audio | `modules/features/base.nix` |
+| Music library, MPD, MPC and RMPC | `modules/features/music.nix` |
 | TLP, Bluetooth, firmware, zram | `modules/features/laptop.nix` |
 | Niri keyboard shortcuts, layout and terminal settings | `modules/features/user.nix` |
 | GTK and Qt application themes | `modules/features/user.nix` |
@@ -98,6 +99,46 @@ t480.sddmWallpaper = ./login-wallpaper.png;
 
 Stage the image with Git before building. The image is copied to the Nix store,
 which is readable by local users, so do not use a private image.
+
+### Play local music and use a USB DAC
+
+MPD starts as a user service and listens on `127.0.0.1:6600`. Put music in
+`~/Music`; the library is updated as files change. Run the following to
+initially scan the library and open the terminal player:
+
+```bash
+mpc update --wait
+rmpc
+```
+
+`Super+M` also opens RMPC. MPC commands such as `mpc status`, `mpc toggle`,
+`mpc next` and `mpc prev` control the same player. The MPD MPRIS bridge enables
+the existing desktop media controls.
+
+Connect the USB DAC (such as the SnowSky Melody) and select it through
+Noctalia's audio output controls, or list the available devices in a terminal:
+
+```bash
+wpctl status
+```
+
+Find the DAC under Audio Sinks. For example, if it has ID 42:
+
+```bash
+wpctl set-default 42
+```
+
+Use the actual ID from `wpctl status` and start at a comfortable listening
+volume. MPD follows the PipeWire audio routing; this supports shared playback
+with desktop applications. Exclusive bit-perfect ALSA playback would require
+a separate output configuration for the actual DAC.
+
+Check the user services if playback is unavailable:
+
+```bash
+systemctl --user status mpd mpd-mpris
+mpc outputs
+```
 
 ### Change shortcuts and keyboard layouts
 

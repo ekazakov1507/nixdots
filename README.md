@@ -55,6 +55,11 @@ The laptop module enables `thermald`, `tlp`, `tlp-pd`, `upower`, and `zramSwap`.
 
 The base module enables PipeWire with PulseAudio compatibility and `rtkit`, so Noctalia audio controls, `playerctl`, and `pavucontrol` all have an actual audio backend.
 
+The music module adds a user-session MPD service with PipeWire output, MPC and
+the keyboard-driven RMPC client. Store music in `~/Music` and open RMPC with
+`Super+M`. The MPD MPRIS bridge connects playback to Noctalia's media controls.
+Select a connected USB DAC in the audio output menu or with `wpctl`.
+
 The Noctalia module adds:
 
 - the Noctalia flake package and Home Manager module

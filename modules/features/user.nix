@@ -148,6 +148,7 @@
               Mod+Shift+Slash { show-hotkey-overlay; }
 
               Mod+T hotkey-overlay-title="Open terminal" { spawn "alacritty"; }
+              Mod+M hotkey-overlay-title="Open music player" { spawn "alacritty" "-e" "rmpc"; }
               Mod+Ctrl+Minus { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1"; }
               Mod+Ctrl+0 { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}"; }
               Mod+Ctrl+Equal { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1.5"; }

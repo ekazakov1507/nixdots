@@ -11,6 +11,7 @@
       self.nixosModules.librebootGrub
       self.nixosModules.laptop
       self.nixosModules.lazyvim
+      self.nixosModules.music
       self.nixosModules.noctaliaShell
       self.nixosModules.niriDesktop
       self.nixosModules.sddmDisplay
