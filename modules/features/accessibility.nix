@@ -12,31 +12,31 @@
 
         outputScale = mkOption {
           type = types.float;
-          default = 1.0;
+          default = 1.25;
           description = "Persistent scale for the built-in display.";
         };
 
         shellUiScale = mkOption {
           type = types.float;
-          default = 1.0;
+          default = 1.25;
           description = "Scale for Noctalia panels and other shell surfaces.";
         };
 
         barScale = mkOption {
           type = types.float;
-          default = 1.0;
+          default = 1.25;
           description = "Scale for Noctalia bar icons, padding, and controls.";
         };
 
         barFontScale = mkOption {
           type = types.float;
-          default = 1.0;
+          default = 1.2;
           description = "Additional text scale for the Noctalia bar.";
         };
 
         gtkTextScale = mkOption {
           type = types.float;
-          default = 1.0;
+          default = 1.25;
           description = "Text scale for GTK applications.";
         };
 
@@ -66,7 +66,7 @@
 
         loginScale = mkOption {
           type = types.float;
-          default = 1.0;
+          default = 1.25;
           description = "Scale multiplier for the SDDM login interface.";
         };
 

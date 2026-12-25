@@ -189,7 +189,7 @@ mpc outputs
 | `Super+L` | Lock screen |
 | `Super+Shift+S` | Noctalia control center |
 | `Super+Ctrl+-` | Display scale 100% |
-| `Super+Ctrl+0` | Restore default display scale (100%) |
+| `Super+Ctrl+0` | Restore default display scale (125%) |
 | `Super+Ctrl+=` | Display scale 150% |
 | `Super+Alt+H/J/K/L` | Focus windows using Vim-style keys |
 | `Super+Arrow keys` | Focus windows using arrows |
