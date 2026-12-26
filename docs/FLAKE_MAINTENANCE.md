@@ -36,7 +36,7 @@ repository's placeholder values over the installed machine's generated values.
 | GTK and Qt application themes | `modules/features/user.nix` |
 | Niri system integration and desktop packages | `modules/features/desktop/niri.nix` |
 | Noctalia settings and battery widgets | `modules/features/shell/noctalia.nix` |
-| SDDM settings and theme | `modules/features/display/sddm.nix` and `modules/features/display/sddm-theme/` |
+| Login screen settings | `modules/features/display/greeter.nix` |
 | Shared display, text, cursor and login scaling | `modules/features/accessibility.nix` |
 | Nixvim configuration, plugins and language tooling | `modules/features/editors/nixvim.nix` |
 | Libreboot GRUB configuration | `modules/features/boot/libreboot.nix` |
@@ -103,6 +103,7 @@ Override shared options inside `flake.nixosModules.t480Configuration` in
 ```nix
 t480.visualAccessibility = {
   outputScale = 1.5;
+  cursorTheme = "Adwaita";
   cursorSize = 72;
   loginScale = 1.5;
 };
@@ -122,20 +123,24 @@ to pick up the Qt session settings.
 
 ### Change wallpapers
 
-Choose the desktop wallpaper through Noctalia. SDDM follows the laptop display's
-wallpaper by default. The login screen starts with Noctalia's bundled image and
-uses the saved desktop wallpaper from the next login onward.
+Choose the desktop wallpaper through Noctalia. The greeter starts with the
+declared desktop image on its first boot. Native Noctalia appearance sync
+updates the login screen from the desktop session when the wallpaper changes.
 
-To declare a different initial wallpaper or a separate SDDM wallpaper, place an
+To declare a different initial wallpaper or a separate login wallpaper, place an
 image in the repository and set the desired host option in
 `modules/hosts/t480/configuration.nix`, adjusting the paths:
 
 ```nix
 t480.desktopWallpaper = ./desktop-wallpaper.png;
-t480.sddmWallpaper = ./login-wallpaper.png;
+t480.loginWallpaper = ./login-wallpaper.png;
 ```
 
-Leave `t480.sddmWallpaper` unset (or set it to `null`) to follow desktop selections.
+Leave `t480.loginWallpaper` unset (or set it to `null`) to follow desktop selections.
+The upstream greeter module authorizes the active local user for its constrained
+appearance-only synchronization command. With a separate login wallpaper,
+automatic sync and this authorization are disabled.
+To trigger a sync in a desktop session, run `noctalia msg greeter-sync`.
 Noctalia remembers GUI selections across rebuilds. Stage repository images with
 Git before building. Declarative images are stored in the publicly readable Nix
 store, and synchronized images are visible on the login screen.
@@ -205,8 +210,8 @@ mpc outputs
 The software launcher also responds to `Super+Space` and `Super+D`.
 Launcher, lock and toggle shortcuts activate once per key press.
 
-Edit Niri's shortcuts in `modules/features/user.nix`. Keyboard layouts and
-XKB options are shared by Niri, SDDM and the console through
+Edit `programs.niri.settings.binds` in `modules/features/user.nix`. Keyboard layouts and
+XKB options are shared by Niri, Noctalia Greeter and the console through
 `services.xserver.xkb` in `modules/features/base.nix`. The `ctrl:swapcaps`
 option swaps left Ctrl and Caps Lock. Use `wev` in Niri to inspect keys.
 

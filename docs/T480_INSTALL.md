@@ -15,7 +15,7 @@ even if your user account has a password.
 - Filesystem: Btrfs subvolumes for `/`, `/home`, and `/nix`
 - Desktop: Niri through UWSM
 - Shell: Noctalia
-- Login screen: SDDM with the local `t480-noctalia` theme
+- Login screen: Noctalia Greeter through greetd
 - Power: TLP with its profiles daemon, thermald, upower, and zram swap
 - Battery UI: separate BAT0 and BAT1 percentage/charging widgets in Noctalia
 - Editor: Neovim with declarative Nixvim configuration
@@ -291,10 +291,10 @@ On boot:
 1. Libreboot GRUB should find the NixOS GRUB config on `/boot`.
 2. Choose the NixOS entry if a menu is shown.
 3. The unencrypted system does not ask for a disk passphrase.
-4. Wait for SDDM.
+4. Wait for Noctalia Greeter.
 5. Log in as `user`.
 6. Use the password you set during install.
-7. If SDDM asks for a session, choose `Niri (UWSM)`.
+7. If choosing a session manually, select the UWSM-managed Niri session.
 
 ## 11. First Boot Checks
 
@@ -340,17 +340,14 @@ upower -i /org/freedesktop/UPower/devices/battery_BAT1
 
 Use the actual paths printed by `upower -e` if they differ. The two batteries do not necessarily charge or discharge at the same time. Check the Noctalia power-profile widget too; it is backed by TLP's profiles daemon, not the conflicting `power-profiles-daemon`.
 
-Check SDDM theme installation:
+Check Noctalia Greeter and the available sessions:
 
 ```bash
-ls /run/current-system/sw/share/sddm/themes
+systemctl status greetd --no-pager
+noctalia-greeter sessions
 ```
 
-You should see:
-
-```text
-t480-noctalia
-```
+The UWSM-managed Niri session should be available.
 
 Check Libreboot boot files:
 
@@ -446,11 +443,11 @@ The installer also refuses disks that are mounted or used as swap, and any exist
 
 If networking fails, run `nmtui` again or use Ethernet. The install needs network access for the flake inputs and packages.
 
-If SDDM opens but login fails, press `Ctrl+Alt+F2`, log in on a text console, and inspect:
+If the login screen fails, press `Ctrl+Alt+F2`, log in on a text console, and inspect:
 
 ```bash
-systemctl status sddm --no-pager
-journalctl -b -u sddm --no-pager
+systemctl status greetd --no-pager
+journalctl -b -u greetd --no-pager
 ```
 
 If Niri starts but the shell does not appear, run:

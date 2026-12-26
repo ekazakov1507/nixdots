@@ -2,7 +2,7 @@
 
 Personal NixOS configuration for a Libreboot T480. The desktop uses Niri,
 Noctalia and Kitty, with dark themes, keyboard navigation and 125% default display scaling.
-It uses SDDM for login and Home Manager for user settings.
+It uses Noctalia Greeter with greetd for login and Home Manager for user settings.
 
 ## Where do I make changes?
 
@@ -15,13 +15,13 @@ It uses SDDM for login and Home Manager for user settings.
 | Configure Kitty, Ranger or Zathura | [`user.nix`](modules/features/user.nix) | `programs.kitty`, `programs.ranger`, `programs.zathura` |
 | Configure the optional fallback bar | [`user.nix`](modules/features/user.nix) | `programs.waybar` |
 | Change my account or user groups | [`user.nix`](modules/features/user.nix) | `users.users`, `home-manager.users` |
-| Add or change a keyboard shortcut | [`user.nix`](modules/features/user.nix) | Niri `binds` |
+| Add or change a keyboard shortcut | [`user.nix`](modules/features/user.nix) | `programs.niri.settings.binds` |
 | Change keyboard layout or swap Ctrl/Caps Lock | [`base.nix`](modules/features/base.nix) | `services.xserver.xkb` |
 | Change dark themes for GTK and Qt | [`user.nix`](modules/features/user.nix) | `gtk`, `qt` |
 | Change scaling, cursor or focus ring | [`accessibility.nix`](modules/features/accessibility.nix) | `t480.visualAccessibility` defaults |
 | Customize the bar, widgets or shell | [`shell/noctalia.nix`](modules/features/shell/noctalia.nix) | Noctalia settings |
-| Customize the login screen | [`display/sddm.nix`](modules/features/display/sddm.nix), [`sddm-theme/`](modules/features/display/sddm-theme/) | SDDM and local theme |
-| Change the wallpaper | [Wallpaper settings](docs/FLAKE_MAINTENANCE.md#change-wallpapers) | Noctalia GUI, `t480.desktopWallpaper`, `t480.sddmWallpaper` |
+| Customize the login screen | [`display/greeter.nix`](modules/features/display/greeter.nix) | Noctalia Greeter settings |
+| Change the wallpaper | [Wallpaper settings](docs/FLAKE_MAINTENANCE.md#change-wallpapers) | Noctalia GUI, `t480.desktopWallpaper`, `t480.loginWallpaper` |
 | Configure sound or a USB DAC | [`base.nix`](modules/features/base.nix) | `services.pipewire` |
 | Configure MPD, MPC or RMPC | [`music.nix`](modules/features/music.nix) | `services.mpd`, `programs.rmpc` |
 | Configure networking, timezone or locale | [`base.nix`](modules/features/base.nix) | `networking`, `time`, `i18n` |
@@ -64,8 +64,9 @@ dedicated module (Kitty, Nixvim, Throne) are configured in their respective sect
 ### Declarative configuration
 
 - Prefer native NixOS and Home Manager options for packages, services, and settings.
-- Noctalia 5.4.1 uses a pinned Nixpkgs build available from `cache.nixos.org`, with its matching upstream Home Manager module. The `nixpkgs-noctalia` input pins that package separately.
-- Niri uses Nix-generated KDL, Noctalia uses generated TOML, and the SDDM theme uses packaged QML. Noctalia v5 is a native shell with no Quickshell configuration.
+- Noctalia 5.4.1 and Noctalia Greeter 1.7.0 use cached packages from the `nixpkgs-noctalia` pin, with their matching upstream Nix modules.
+- Niri-flake generates and validates KDL from `programs.niri.settings` using the existing Nixpkgs Niri package. Noctalia and its greeter generate TOML from Nix settings.
+- Native greeter appearance synchronization shares the desktop wallpaper. The optional Waybar fallback uses CSS; MPD and GRUB use their native configuration syntax where the pinned modules require it.
 - Systemd tmpfiles creates the music directory. The live installer and validation checks use shell scripts for their operational tasks.
 - User data, VPN credentials, device identities, and application preferences changed through their GUIs can remain local. Noctalia's local GUI overrides can take precedence over its declarative defaults.
 
@@ -91,6 +92,7 @@ sudo nixos-rebuild switch --flake .#t480
 ```
 
 For shortcut changes, run `nix build .#checks.x86_64-linux.niri-config`.
+For login settings, run `nix build .#checks.x86_64-linux.greeter-config`.
 For a full validation, run `nix flake check`. For changes to boot, storage or
 other core system settings, build first with `sudo nixos-rebuild build --flake .#t480`.
 Stop if any command fails. Stage any new flake source files before building.
@@ -157,10 +159,12 @@ shortcuts in Which-key. Run `:checkhealth` to inspect the editor setup.
 - [x] nftables firewall and Throne VPN with TUN support.
 - [x] Mnemonic Niri shortcuts and configuration checks.
 - [x] Declarative Neovim with Nixvim, Nix/Lua LSP and keyboard-friendly tooling.
+- [x] Native Nix configuration for Niri and Noctalia Greeter with built-in wallpaper synchronization.
 
 ### Next / pending verification
 
 - [ ] Check the latest configuration, shortcuts and scaling on the T480.
+- [ ] Verify Noctalia Greeter login, logout, wallpaper sync and keyboard navigation on the laptop.
 - [ ] Verify Neovim startup, shortcuts, LSP and formatting on the laptop.
 - [ ] Test Snapper recovery, USB DAC playback and VPN connectivity on the laptop.
 - [ ] Continue security hardening (listening services, AppArmor and automatic screen lock).
