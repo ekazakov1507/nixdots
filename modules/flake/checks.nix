@@ -32,11 +32,14 @@
           cp ${host.console.keyMap} "$out"
         '';
 
-        sddm-theme = pkgs.runCommand "t480-sddm-theme-check" { } ''
-          test -f ${builtins.head host.services.displayManager.sddm.extraPackages}/share/sddm/themes/t480-noctalia/Main.qml
-          test -f ${builtins.head host.services.displayManager.sddm.extraPackages}/share/sddm/themes/t480-noctalia/theme.conf
-          touch "$out"
-        '';
+        greeter-config =
+          assert host.services.greetd.enable;
+          assert !host.services.displayManager.sddm.enable;
+          assert builtins.elem "niri-uwsm" host.services.displayManager.sessionData.sessionNames;
+          pkgs.runCommand "t480-greeter-config-check" { } ''
+            test -x ${host.services.displayManager.noctalia-greeter.package}/bin/noctalia-greeter-session
+            cp ${host.systemd.tmpfiles.settings."10-noctalia-greeter"."/var/lib/noctalia-greeter/greeter.toml"."L+".argument} "$out"
+          '';
 
         t480 = host.system.build.toplevel;
         disk-layouts =

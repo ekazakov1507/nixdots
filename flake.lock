@@ -306,6 +306,27 @@
         "type": "github"
       }
     },
+    "noctalia-greeter": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-noctalia"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792405679,
+        "narHash": "sha256-ILFIjvpGFxwt6y9GDESlNcVm2t0Q2Ku108vWiqCsWfM=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "rev": "af0bf4b1e1c40738db917b04c9c0563b4f718953",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "v1.7.0",
+        "repo": "noctalia-greeter",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "disko": "disko",
@@ -317,7 +338,8 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-noctalia": "nixpkgs-noctalia",
         "nixvim": "nixvim",
-        "noctalia": "noctalia"
+        "noctalia": "noctalia",
+        "noctalia-greeter": "noctalia-greeter"
       }
     },
     "systems": {

@@ -34,6 +34,11 @@
       url = "github:noctalia-dev/noctalia/v5.4.1";
       inputs.nixpkgs.follows = "nixpkgs-noctalia";
     };
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.0";
+      inputs.nixpkgs.follows = "nixpkgs-noctalia";
+    };
   };
 
   outputs = inputs:

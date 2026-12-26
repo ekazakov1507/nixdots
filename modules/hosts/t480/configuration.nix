@@ -14,7 +14,7 @@
       self.nixosModules.music
       self.nixosModules.noctaliaShell
       self.nixosModules.niriDesktop
-      self.nixosModules.sddmDisplay
+      self.nixosModules.loginDisplay
       self.nixosModules.security
       self.nixosModules.homeSnapshots
       self.nixosModules.user

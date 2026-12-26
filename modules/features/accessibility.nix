@@ -85,7 +85,7 @@
         loginScale = mkOption {
           type = types.float;
           default = 1.25;
-          description = "Scale multiplier for the SDDM login interface.";
+          description = "Scale multiplier for the login interface.";
         };
 
         highContrast = mkOption {
