@@ -4,7 +4,7 @@
     let
       host = self.nixosConfigurations.t480.config;
       home = host.home-manager.users.user;
-      niriConfig = pkgs.writeText "t480-niri.kdl" home.xdg.configFile."niri/config.kdl".text;
+      niriConfig = home.xdg.configFile.niri-config.source;
     in
     {
       checks = {

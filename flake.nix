@@ -15,6 +15,11 @@
     # Keep Nixvim's tested nixpkgs revision for plugin compatibility.
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
 
+    niri = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";

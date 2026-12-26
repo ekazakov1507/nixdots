@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.nixosModules.user = { config, pkgs, ... }:
     let
@@ -103,186 +103,255 @@
           };
         };
 
-        xdg.configFile."niri/config.kdl".text = ''
-          input {
-              keyboard {
-                  numlock
-                  xkb {
-                      layout "${keyboard.layout}"
-                      options "${keyboard.options}"
-                  }
-              }
+        imports = [ inputs.niri.homeModules.config ];
+        programs.niri.package = pkgs.niri;
+        programs.niri.settings = {
+          input = {
+            keyboard = {
+              numlock = true;
+              xkb = {
+                inherit (keyboard) layout options;
+              };
+            };
+            touchpad = {
+              tap = true;
+              dwt = true;
+              natural-scroll = true;
+            };
+          };
 
-              touchpad {
-                  tap
-                  dwt
-                  natural-scroll
-              }
-          }
+          outputs.${visual.outputName}.scale = visual.outputScale;
+          cursor = {
+            theme = visual.cursorTheme;
+            size = visual.cursorSize;
+          };
+          layout = {
+            gaps = 16;
+            center-focused-column = "never";
+            background-color = "transparent";
+            default-column-width.proportion = 1.0;
+            focus-ring = {
+              width = visual.focusRingWidth;
+              active.color = visual.focusRingActiveColor;
+              inactive.color = visual.focusRingInactiveColor;
+            };
+          };
+          overview.workspace-shadow.enable = false;
+          hotkey-overlay = {
+            skip-at-startup = true;
+            hide-not-bound = true;
+          };
+          window-rules = [ {
+            geometry-corner-radius = {
+              top-left = 20.0;
+              top-right = 20.0;
+              bottom-left = 20.0;
+              bottom-right = 20.0;
+            };
+            clip-to-geometry = true;
+          } ];
+          layer-rules = [ {
+            matches = [ { namespace = "^noctalia-wallpaper"; } ];
+            place-within-backdrop = true;
+          } ];
+          debug.honor-xdg-activation-with-invalid-serial = [ ];
+          spawn-at-startup = [ { argv = [ "uwsm" "app" "--" "noctalia" ]; } ];
+          prefer-no-csd = true;
+          screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
+          xwayland-satellite.path = "xwayland-satellite";
 
-          output "${visual.outputName}" {
-              scale ${toString visual.outputScale}
-          }
-
-          cursor {
-              xcursor-theme "${visual.cursorTheme}"
-              xcursor-size ${toString visual.cursorSize}
-          }
-
-          layout {
-              gaps 16
-              center-focused-column "never"
-              background-color "transparent"
-
-              default-column-width { proportion 1.0; }
-
-              focus-ring {
-                  width ${toString visual.focusRingWidth}
-                  active-color "${visual.focusRingActiveColor}"
-                  inactive-color "${visual.focusRingInactiveColor}"
-              }
-          }
-
-          overview {
-              workspace-shadow {
-                  off
-              }
-          }
-
-          hotkey-overlay {
-              skip-at-startup
-              hide-not-bound
-          }
-
-          window-rule {
-              geometry-corner-radius 20
-              clip-to-geometry true
-          }
-
-          layer-rule {
-              match namespace="^noctalia-wallpaper"
-              place-within-backdrop true
-          }
-
-          debug {
-              honor-xdg-activation-with-invalid-serial
-          }
-
-          spawn-at-startup "uwsm" "app" "--" "noctalia"
-
-          prefer-no-csd
-          screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
-
-          xwayland-satellite {
-              path "xwayland-satellite"
-          }
-
-          binds {
-              Mod+Shift+Slash repeat=false { show-hotkey-overlay; }
-
-              Mod+S repeat=false hotkey-overlay-title="Open software launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+T repeat=false hotkey-overlay-title="Open terminal" { spawn "kitty"; }
-              Mod+F repeat=false hotkey-overlay-title="Open file manager" { spawn "thunar"; }
-              Mod+B repeat=false hotkey-overlay-title="Open browser" { spawn "firefox"; }
-              Mod+M repeat=false hotkey-overlay-title="Open music player" { spawn "kitty" "rmpc"; }
-              Mod+N repeat=false hotkey-overlay-title="Open notes (Obsidian)" { spawn "obsidian"; }
-              Mod+L repeat=false hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
-
-              Mod+Ctrl+Minus repeat=false hotkey-overlay-title="Display scale 100%" { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1"; }
-              Mod+Ctrl+0 repeat=false hotkey-overlay-title="Restore default display scale" { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}"; }
-              Mod+Ctrl+Equal repeat=false hotkey-overlay-title="Display scale 150%" { spawn "niri" "msg" "output" "${visual.outputName}" "scale" "1.5"; }
-
-              Mod+Space repeat=false hotkey-overlay-title=null { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+D repeat=false hotkey-overlay-title=null { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-              Mod+Shift+S repeat=false hotkey-overlay-title="Open control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-              Mod+Comma repeat=false hotkey-overlay-title="Open settings" { spawn "noctalia" "msg" "settings-toggle"; }
-              Mod+V repeat=false hotkey-overlay-title="Open clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
-              Mod+C repeat=false hotkey-overlay-title="Open calculator" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/calc"; }
-
-              XF86AudioRaiseVolume allow-when-locked=true {
-                  spawn "noctalia" "msg" "volume-up";
-              }
-              XF86AudioLowerVolume allow-when-locked=true {
-                  spawn "noctalia" "msg" "volume-down";
-              }
-              XF86AudioMute repeat=false allow-when-locked=true {
-                  spawn "noctalia" "msg" "volume-mute";
-              }
-              XF86AudioMicMute repeat=false allow-when-locked=true {
-                  spawn "noctalia" "msg" "mic-mute";
-              }
-
-              XF86AudioPlay repeat=false allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
-              XF86AudioStop allow-when-locked=true { spawn "noctalia" "msg" "media" "stop"; }
-              XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
-              XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
-
-              XF86MonBrightnessUp allow-when-locked=true {
-                  spawn "noctalia" "msg" "brightness-up";
-              }
-              XF86MonBrightnessDown allow-when-locked=true {
-                  spawn "noctalia" "msg" "brightness-down";
-              }
-
-              Mod+O repeat=false { toggle-overview; }
-              Mod+Q repeat=false { close-window; }
-              Mod+Shift+F repeat=false { fullscreen-window; }
-
-              Mod+Left { focus-column-left; }
-              Mod+Down { focus-window-down; }
-              Mod+Up { focus-window-up; }
-              Mod+Right { focus-column-right; }
-              Mod+Alt+H { focus-column-left; }
-              Mod+Alt+J { focus-window-down; }
-              Mod+Alt+K { focus-window-up; }
-              Mod+Alt+L { focus-column-right; }
-
-              Mod+Ctrl+Left { move-column-left; }
-              Mod+Ctrl+Down { move-window-down; }
-              Mod+Ctrl+Up { move-window-up; }
-              Mod+Ctrl+Right { move-column-right; }
-              Mod+Ctrl+H { move-column-left; }
-              Mod+Ctrl+J { move-window-down; }
-              Mod+Ctrl+K { move-window-up; }
-              Mod+Ctrl+L { move-column-right; }
-
-              Mod+1 { focus-workspace 1; }
-              Mod+2 { focus-workspace 2; }
-              Mod+3 { focus-workspace 3; }
-              Mod+4 { focus-workspace 4; }
-              Mod+5 { focus-workspace 5; }
-              Mod+6 { focus-workspace 6; }
-              Mod+7 { focus-workspace 7; }
-              Mod+8 { focus-workspace 8; }
-              Mod+9 { focus-workspace 9; }
-
-              Mod+Ctrl+1 { move-column-to-workspace 1; }
-              Mod+Ctrl+2 { move-column-to-workspace 2; }
-              Mod+Ctrl+3 { move-column-to-workspace 3; }
-              Mod+Ctrl+4 { move-column-to-workspace 4; }
-              Mod+Ctrl+5 { move-column-to-workspace 5; }
-              Mod+Ctrl+6 { move-column-to-workspace 6; }
-              Mod+Ctrl+7 { move-column-to-workspace 7; }
-              Mod+Ctrl+8 { move-column-to-workspace 8; }
-              Mod+Ctrl+9 { move-column-to-workspace 9; }
-
-              Mod+Shift+1 { move-window-to-workspace 1; }
-              Mod+Shift+2 { move-window-to-workspace 2; }
-              Mod+Shift+3 { move-window-to-workspace 3; }
-              Mod+Shift+4 { move-window-to-workspace 4; }
-              Mod+Shift+5 { move-window-to-workspace 5; }
-              Mod+Shift+6 { move-window-to-workspace 6; }
-              Mod+Shift+7 { move-window-to-workspace 7; }
-              Mod+Shift+8 { move-window-to-workspace 8; }
-              Mod+Shift+9 { move-window-to-workspace 9; }
-
-              Print { screenshot; }
-              Ctrl+Print { screenshot-screen; }
-              Alt+Print { screenshot-window; }
-
-              Mod+Shift+E repeat=false { spawn "noctalia" "msg" "session" "logout"; }
-          }
-        '';
+          binds = {
+            "Mod+Shift+Slash" = {
+              repeat = false;
+              action.show-hotkey-overlay = [ ];
+            };
+            "Mod+S" = {
+              repeat = false;
+              hotkey-overlay.title = "Open software launcher";
+              action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" ];
+            };
+            "Mod+T" = {
+              repeat = false;
+              hotkey-overlay.title = "Open terminal";
+              action.spawn = [ "kitty" ];
+            };
+            "Mod+F" = {
+              repeat = false;
+              hotkey-overlay.title = "Open file manager";
+              action.spawn = [ "thunar" ];
+            };
+            "Mod+B" = {
+              repeat = false;
+              hotkey-overlay.title = "Open browser";
+              action.spawn = [ "firefox" ];
+            };
+            "Mod+M" = {
+              repeat = false;
+              hotkey-overlay.title = "Open music player";
+              action.spawn = [ "kitty" "rmpc" ];
+            };
+            "Mod+N" = {
+              repeat = false;
+              hotkey-overlay.title = "Open notes (Obsidian)";
+              action.spawn = [ "obsidian" ];
+            };
+            "Mod+L" = {
+              repeat = false;
+              hotkey-overlay.title = "Lock screen";
+              action.spawn = [ "noctalia" "msg" "session" "lock" ];
+            };
+            "Mod+Ctrl+Minus" = {
+              repeat = false;
+              hotkey-overlay.title = "Display scale 100%";
+              action.spawn = [ "niri" "msg" "output" "${visual.outputName}" "scale" "1" ];
+            };
+            "Mod+Ctrl+0" = {
+              repeat = false;
+              hotkey-overlay.title = "Restore default display scale";
+              action.spawn = [ "niri" "msg" "output" "${visual.outputName}" "scale" "${toString visual.outputScale}" ];
+            };
+            "Mod+Ctrl+Equal" = {
+              repeat = false;
+              hotkey-overlay.title = "Display scale 150%";
+              action.spawn = [ "niri" "msg" "output" "${visual.outputName}" "scale" "1.5" ];
+            };
+            "Mod+Space" = {
+              repeat = false;
+              hotkey-overlay.hidden = true;
+              action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" ];
+            };
+            "Mod+D" = {
+              repeat = false;
+              hotkey-overlay.hidden = true;
+              action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" ];
+            };
+            "Mod+Shift+S" = {
+              repeat = false;
+              hotkey-overlay.title = "Open control center";
+              action.spawn = [ "noctalia" "msg" "panel-toggle" "control-center" ];
+            };
+            "Mod+Comma" = {
+              repeat = false;
+              hotkey-overlay.title = "Open settings";
+              action.spawn = [ "noctalia" "msg" "settings-toggle" ];
+            };
+            "Mod+V" = {
+              repeat = false;
+              hotkey-overlay.title = "Open clipboard";
+              action.spawn = [ "noctalia" "msg" "panel-toggle" "clipboard" ];
+            };
+            "Mod+C" = {
+              repeat = false;
+              hotkey-overlay.title = "Open calculator";
+              action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" "/calc" ];
+            };
+            "XF86AudioRaiseVolume" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "volume-up" ];
+            };
+            "XF86AudioLowerVolume" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "volume-down" ];
+            };
+            "XF86AudioMute" = {
+              repeat = false;
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "volume-mute" ];
+            };
+            "XF86AudioMicMute" = {
+              repeat = false;
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "mic-mute" ];
+            };
+            "XF86AudioPlay" = {
+              repeat = false;
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "media" "toggle" ];
+            };
+            "XF86AudioStop" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "media" "stop" ];
+            };
+            "XF86AudioPrev" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "media" "previous" ];
+            };
+            "XF86AudioNext" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "media" "next" ];
+            };
+            "XF86MonBrightnessUp" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "brightness-up" ];
+            };
+            "XF86MonBrightnessDown" = {
+              allow-when-locked = true;
+              action.spawn = [ "noctalia" "msg" "brightness-down" ];
+            };
+            "Mod+O" = {
+              repeat = false;
+              action.toggle-overview = [ ];
+            };
+            "Mod+Q" = {
+              repeat = false;
+              action.close-window = [ ];
+            };
+            "Mod+Shift+F" = {
+              repeat = false;
+              action.fullscreen-window = [ ];
+            };
+            "Mod+Left".action.focus-column-left = [ ];
+            "Mod+Down".action.focus-window-down = [ ];
+            "Mod+Up".action.focus-window-up = [ ];
+            "Mod+Right".action.focus-column-right = [ ];
+            "Mod+Alt+H".action.focus-column-left = [ ];
+            "Mod+Alt+J".action.focus-window-down = [ ];
+            "Mod+Alt+K".action.focus-window-up = [ ];
+            "Mod+Alt+L".action.focus-column-right = [ ];
+            "Mod+Ctrl+Left".action.move-column-left = [ ];
+            "Mod+Ctrl+Down".action.move-window-down = [ ];
+            "Mod+Ctrl+Up".action.move-window-up = [ ];
+            "Mod+Ctrl+Right".action.move-column-right = [ ];
+            "Mod+Ctrl+H".action.move-column-left = [ ];
+            "Mod+Ctrl+J".action.move-window-down = [ ];
+            "Mod+Ctrl+K".action.move-window-up = [ ];
+            "Mod+Ctrl+L".action.move-column-right = [ ];
+            "Mod+1".action.focus-workspace = [ 1 ];
+            "Mod+2".action.focus-workspace = [ 2 ];
+            "Mod+3".action.focus-workspace = [ 3 ];
+            "Mod+4".action.focus-workspace = [ 4 ];
+            "Mod+5".action.focus-workspace = [ 5 ];
+            "Mod+6".action.focus-workspace = [ 6 ];
+            "Mod+7".action.focus-workspace = [ 7 ];
+            "Mod+8".action.focus-workspace = [ 8 ];
+            "Mod+9".action.focus-workspace = [ 9 ];
+            "Mod+Ctrl+1".action.move-column-to-workspace = [ 1 ];
+            "Mod+Ctrl+2".action.move-column-to-workspace = [ 2 ];
+            "Mod+Ctrl+3".action.move-column-to-workspace = [ 3 ];
+            "Mod+Ctrl+4".action.move-column-to-workspace = [ 4 ];
+            "Mod+Ctrl+5".action.move-column-to-workspace = [ 5 ];
+            "Mod+Ctrl+6".action.move-column-to-workspace = [ 6 ];
+            "Mod+Ctrl+7".action.move-column-to-workspace = [ 7 ];
+            "Mod+Ctrl+8".action.move-column-to-workspace = [ 8 ];
+            "Mod+Ctrl+9".action.move-column-to-workspace = [ 9 ];
+            "Mod+Shift+1".action.move-window-to-workspace = [ 1 ];
+            "Mod+Shift+2".action.move-window-to-workspace = [ 2 ];
+            "Mod+Shift+3".action.move-window-to-workspace = [ 3 ];
+            "Mod+Shift+4".action.move-window-to-workspace = [ 4 ];
+            "Mod+Shift+5".action.move-window-to-workspace = [ 5 ];
+            "Mod+Shift+6".action.move-window-to-workspace = [ 6 ];
+            "Mod+Shift+7".action.move-window-to-workspace = [ 7 ];
+            "Mod+Shift+8".action.move-window-to-workspace = [ 8 ];
+            "Mod+Shift+9".action.move-window-to-workspace = [ 9 ];
+            "Print".action.screenshot = [ ];
+            "Ctrl+Print".action.screenshot-screen = [ ];
+            "Alt+Print".action.screenshot-window = [ ];
+            "Mod+Shift+E" = {
+              repeat = false;
+              action.spawn = [ "noctalia" "msg" "session" "logout" ];
+            };
+          };
+        };
 
         # Optional fallback bar; Noctalia remains the active desktop shell.
         programs.waybar = {
