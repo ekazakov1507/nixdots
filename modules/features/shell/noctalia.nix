@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.nixosModules.noctaliaShell = { config, lib, pkgs, ... }:
+  flake.nixosModules.noctaliaShell = { config, pkgs, ... }:
     let
       # Keep this in sync with modules/features/user.nix until user settings are centralized.
       username = "user";
@@ -9,12 +9,6 @@
       visual = config.t480.visualAccessibility;
     in
     {
-      options.t480.desktopWallpaper = lib.mkOption {
-        type = lib.types.path;
-        default = "${noctaliaPackage}/share/noctalia/assets/noctalia-wallpaper.png";
-        description = "Default wallpaper shared by Noctalia and SDDM.";
-      };
-
       config = {
         xdg.portal = {
           enable = true;

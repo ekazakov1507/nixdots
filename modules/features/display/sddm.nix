@@ -71,7 +71,7 @@
         services.displayManager.defaultSession = "niri-uwsm";
 
         systemd.services.display-manager.environment = {
-          XCURSOR_THEME = "Adwaita";
+          XCURSOR_THEME = visual.cursorTheme;
           XCURSOR_SIZE = toString visual.cursorSize;
         };
 
@@ -81,7 +81,7 @@
           enableHidpi = true;
           autoNumlock = true;
           theme = themeName;
-          settings.Theme.CursorTheme = "Adwaita";
+          settings.Theme.CursorTheme = visual.cursorTheme;
           settings.Theme.CursorSize = visual.cursorSize;
 
           wayland = {
@@ -96,7 +96,7 @@
 
         environment.systemPackages = [
           sddmTheme
-          pkgs.adwaita-icon-theme
+          visual.cursorPackage
         ];
       };
     };

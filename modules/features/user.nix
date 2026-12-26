@@ -33,6 +33,14 @@
 
         xdg.enable = true;
 
+        home.pointerCursor = {
+          name = visual.cursorTheme;
+          package = visual.cursorPackage;
+          size = visual.cursorSize;
+          gtk.enable = true;
+          x11.enable = true;
+        };
+
         gtk = {
           enable = true;
           colorScheme = "dark";
@@ -117,6 +125,7 @@
           }
 
           cursor {
+              xcursor-theme "${visual.cursorTheme}"
               xcursor-size ${toString visual.cursorSize}
           }
 

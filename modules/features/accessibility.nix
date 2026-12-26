@@ -1,8 +1,14 @@
-{ ... }:
+{ inputs, ... }:
 {
-  flake.nixosModules.accessibility = { lib, ... }:
+  flake.nixosModules.accessibility = { lib, pkgs, ... }:
     with lib;
     {
+      options.t480.desktopWallpaper = mkOption {
+        type = types.path;
+        default = "${inputs.nixpkgs-noctalia.legacyPackages.${pkgs.stdenv.hostPlatform.system}.noctalia}/share/noctalia/assets/noctalia-wallpaper.png";
+        description = "Default wallpaper shared by the desktop and login screen.";
+      };
+
       options.t480.visualAccessibility = {
         outputName = mkOption {
           type = types.str;
@@ -44,6 +50,18 @@
           type = types.ints.positive;
           default = 64;
           description = "Cursor size in pixels.";
+        };
+
+        cursorTheme = mkOption {
+          type = types.str;
+          default = "Adwaita";
+          description = "Shared desktop and login cursor theme name.";
+        };
+
+        cursorPackage = mkOption {
+          type = types.package;
+          default = pkgs.adwaita-icon-theme;
+          description = "Package providing the shared cursor theme.";
         };
 
         focusRingWidth = mkOption {
